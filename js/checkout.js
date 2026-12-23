@@ -1,18 +1,15 @@
-import { db } from "./firebase.js";
+import { db, auth } from "./firebase.js";
 import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const form = document.getElementById("checkout-form");
 let sending = false;
 
-form.addEventListener("submit", async function (event) {
+form.addEventListener("submit", async event => {
     event.preventDefault();
     if (sending) return;
 
     const cart = JSON.parse(localStorage.getItem("nexoraCart")) || [];
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
+    if (!cart.length) return alert("Your cart is empty!");
 
     const order = {
         orderId: "NEX" + Date.now(),
@@ -27,21 +24,23 @@ form.addEventListener("submit", async function (event) {
 
     sending = true;
     try {
+        await auth.authStateReady();
+        if (auth.currentUser) order.userId = auth.currentUser.uid;
         await setDoc(doc(db, "orders", order.orderId), order);
     } catch (error) {
         console.error(error);
-        alert("Order save nahi hua. Dobara try karo.");
         sending = false;
-        return;
+        return alert("Order save nahi hua. Dobara try karo.");
     }
 
-    // My Orders page ke liye copy
-    const orders = JSON.parse(localStorage.getItem("nexoraOrders")) || [];
-    orders.push(order);
-    localStorage.setItem("nexoraOrders", JSON.stringify(orders));
-    localStorage.setItem("nexoraOrder", JSON.stringify(order));
+    // bina login wale order ki copy isi browser mein
+    if (!order.userId) {
+        const orders = JSON.parse(localStorage.getItem("nexoraOrders")) || [];
+        orders.push(order);
+        localStorage.setItem("nexoraOrders", JSON.stringify(orders));
+    }
     localStorage.removeItem("nexoraCart");
 
     alert("Order placed successfully!\nOrder ID: " + order.orderId + "\nTotal: ₹" + order.total);
-    window.location.href = "orders.html";
+    location.href = "orders.html";
 });
