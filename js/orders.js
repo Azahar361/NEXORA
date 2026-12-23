@@ -1,26 +1,86 @@
-const orderDetails = document.getElementById("order-details");
 
-const orders = [JSON.parse(
-    localStorage.getItem("nexoraOrders") ||
-    localStorage.getItem("nexoraOrder") || "[]"
-)].flat().filter(Boolean);
+import { db, auth } from "./firebase.js";
+import {
+    collection,
+    query,
+    where,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// form mein likha text HTML ki tarah run na ho
-const safe = text => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-orderDetails.innerHTML = orders.length
-    ? [...orders].reverse().map(order => `
-        <div class="product-card" style="margin-bottom:20px;">
-            <h3>Order ID: ${safe(order.orderId)}</h3>
-            <p>Customer: ${safe(order.name)}</p>
-            <p>Mobile: ${safe(order.mobile)}</p>
-            <p>Address: ${safe(order.address)}</p>
-            <p>Payment: ${safe(order.payment)}</p>
-            <p>Total: ₹${safe(order.total)}</p>
-            <p>Date: ${safe(order.date)}</p>
+const box = document.getElementById("order-details");
+let stop = null;
 
-            <h3>Products</h3>
-            ${order.items.map(item => `<p>${safe(item.name)} - ₹${safe(item.price)}</p>`).join("")}
-        </div>
-    `).join("")
-    : "<p>No orders found.</p>";
+function add(parent, tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    parent.append(element);
+    return element;
+}
+
+function show(orders, loggedIn) {
+    box.textContent = "";
+
+    if (!loggedIn) {
+        add(box, "p", "Order status dekhne ke liye order se pehle Login karein.");
+    }
+
+    if (!orders.length) {
+        add(box, "p", "No orders found.");
+    }
+
+    for (const o of [...orders].sort((a, b) =>
+        b.orderId.localeCompare(a.orderId)
+    )) {
+        const card = add(box, "div", "");
+        card.className = "product-card";
+        card.style.marginBottom = "20px";
+
+        add(card, "h3", "Order ID: " + o.orderId);
+
+        if (loggedIn) {
+            add(card, "p", "Status: " + (o.status || "Pending"));
+        }
+
+        add(card, "p", "Items: " +
+            o.items.map(i => i.name + " (₹" + i.price + ")").join(", ")
+        );
+
+        add(card, "p", "Total: ₹" + o.total);
+        add(card, "p", "Payment: " + o.payment);
+        add(card, "p", "Address: " + o.address);
+        add(card, "p", "Date: " + o.date);
+    }
+}
+
+onAuthStateChanged(auth, user => {
+    if (stop) stop();
+    stop = null;
+
+    if (!user) {
+        show(
+            JSON.parse(localStorage.getItem("nexoraOrders")) || [],
+            false
+        );
+        return;
+    }
+
+    box.textContent = "Loading...";
+
+    stop = onSnapshot(
+        query(
+            collection(db, "orders"),
+            where("userId", "==", user.uid)
+        ),
+        snapshot => {
+            show(snapshot.docs.map(d => d.data()), true);
+        },
+        error => {
+            console.error(error);
+            box.textContent = "Orders load nahi hue.";
+        }
+    );
+});
