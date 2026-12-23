@@ -2,6 +2,7 @@ import { db, auth } from "./firebase.js";
 import { collection, doc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+const ADMIN_UID = "ZhhHGvarUmTOCEZPL7wB4cV8LB03";
 const buttonStyle = "padding:12px 24px;background:#111827;color:#fff;border:0;border-radius:6px;cursor:pointer;";
 const main = document.querySelector("main");
 main.style.display = "none";
@@ -11,8 +12,8 @@ const login = document.createElement("form");
 login.style.cssText = "max-width:320px;margin:60px auto;display:none;flex-direction:column;gap:12px;";
 login.innerHTML = `
     <h2>Admin Login</h2>
-    <input type="email" placeholder="Email" required style="padding:12px">
-    <input type="password" placeholder="Password" required style="padding:12px">
+    <input type="email" placeholder="Email" required>
+    <input type="password" placeholder="Password" required>
     <button style="${buttonStyle}">Login</button>
 `;
 main.before(login);
@@ -21,7 +22,8 @@ login.addEventListener("submit", async event => {
     event.preventDefault();
     const [email, password] = login.querySelectorAll("input");
     try {
-        await signInWithEmailAndPassword(auth, email.value, password.value);
+        const result = await signInWithEmailAndPassword(auth, email.value, password.value);
+        if (result.user.uid !== ADMIN_UID) alert("Ye admin account nahi hai.");
         login.reset();
     } catch (error) {
         alert("Login failed. Email ya password check karo.");
@@ -67,7 +69,6 @@ function showOrders(snapshot) {
         }
 
         const select = document.createElement("select");
-        select.style.cssText = "padding:10px;font-size:16px;";
         for (const status of ["Pending", "Shipped", "Delivered", "Cancelled"]) {
             select.add(new Option(status));
         }
@@ -90,10 +91,12 @@ onAuthStateChanged(auth, user => {
     if (stop) stop();
     stop = null;
     box.textContent = "";
-    login.style.display = user ? "none" : "flex";
-    main.style.display = user ? "" : "none";
 
-    if (user) {
+    const isAdmin = user?.uid === ADMIN_UID;
+    login.style.display = isAdmin ? "none" : "flex";
+    main.style.display = isAdmin ? "" : "none";
+
+    if (isAdmin) {
         stop = onSnapshot(collection(db, "orders"), showOrders, error => {
             console.error(error);
             box.textContent = "Orders dekhne ki permission nahi hai.";
