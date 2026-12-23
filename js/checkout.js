@@ -1,65 +1,47 @@
+import { db } from "./firebase.js";
+import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-document.getElementById("checkout-form").addEventListener("submit", function(event) {
+const form = document.getElementById("checkout-form");
+let sending = false;
+
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (sending) return;
 
-    const name = document.querySelector(
-        '#checkout-form input[type="text"]'
-    ).value;
-
-    const mobile = document.querySelector(
-        '#checkout-form input[type="tel"]'
-    ).value;
-
-    const address = document.querySelector(
-        "#checkout-form textarea"
-    ).value;
-
-    const payment = document.querySelector(
-        'input[name="payment"]:checked'
-    ).value;
-
-    const cart = JSON.parse(
-        localStorage.getItem("nexoraCart")
-    ) || [];
-
+    const cart = JSON.parse(localStorage.getItem("nexoraCart")) || [];
     if (cart.length === 0) {
         alert("Your cart is empty!");
         return;
     }
 
-    const total = cart.reduce(
-        (sum, item) => sum + item.price, 0
-    );
-
-    const orderId = "NEX" + Date.now();
-
     const order = {
-        orderId,
-        name,
-        mobile,
-        address,
-        payment,
-        total,
+        orderId: "NEX" + Date.now(),
+        name: form.querySelector('input[type="text"]').value.trim(),
+        mobile: form.querySelector('input[type="tel"]').value.trim(),
+        address: form.querySelector("textarea").value.trim(),
+        payment: form.querySelector('input[name="payment"]:checked').value,
+        total: cart.reduce((sum, item) => sum + item.price, 0),
         items: cart,
         date: new Date().toLocaleString()
     };
 
-       const orders = JSON.parse(localStorage.getItem("nexoraOrders")) ||
-        [JSON.parse(localStorage.getItem("nexoraOrder"))].filter(Boolean);
+    sending = true;
+    try {
+        await setDoc(doc(db, "orders", order.orderId), order);
+    } catch (error) {
+        console.error(error);
+        alert("Order save nahi hua. Dobara try karo.");
+        sending = false;
+        return;
+    }
 
+    // My Orders page ke liye copy
+    const orders = JSON.parse(localStorage.getItem("nexoraOrders")) || [];
     orders.push(order);
-
     localStorage.setItem("nexoraOrders", JSON.stringify(orders));
     localStorage.setItem("nexoraOrder", JSON.stringify(order));
-
     localStorage.removeItem("nexoraCart");
 
-    alert(
-        "Order placed successfully!\n" +
-        "Order ID: " + orderId +
-        "\nTotal: ₹" + total +
-        "\nPayment: " + payment
-    );
-
+    alert("Order placed successfully!\nOrder ID: " + order.orderId + "\nTotal: ₹" + order.total);
     window.location.href = "orders.html";
 });
