@@ -1,7 +1,8 @@
 import { db, auth } from "./firebase.js";
-import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { collection, doc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+const buttonStyle = "padding:12px 24px;background:#111827;color:#fff;border:0;border-radius:6px;cursor:pointer;";
 const main = document.querySelector("main");
 main.style.display = "none";
 
@@ -12,7 +13,7 @@ login.innerHTML = `
     <h2>Admin Login</h2>
     <input type="email" placeholder="Email" required style="padding:12px">
     <input type="password" placeholder="Password" required style="padding:12px">
-    <button style="padding:12px;background:#111827;color:#fff;border:0;border-radius:6px">Login</button>
+    <button style="${buttonStyle}">Login</button>
 `;
 main.before(login);
 
@@ -29,6 +30,7 @@ login.addEventListener("submit", async event => {
 
 const logout = document.createElement("button");
 logout.textContent = "Logout";
+logout.style.cssText = buttonStyle + "margin-bottom:20px;";
 logout.addEventListener("click", () => signOut(auth));
 main.prepend(logout);
 
@@ -36,12 +38,13 @@ const box = document.getElementById("admin-orders");
 let stop = null;
 
 function showOrders(snapshot) {
-    const orders = snapshot.docs.map(d => d.data())
-        .sort((a, b) => b.orderId.localeCompare(a.orderId));
+    const orders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => b.id.localeCompare(a.id));
 
     document.getElementById("total-orders").textContent = orders.length;
-    document.getElementById("total-sales").textContent =
-        "₹" + orders.reduce((sum, o) => sum + o.total, 0);
+    document.getElementById("total-sales").textContent = "₹" + orders
+        .filter(o => o.status !== "Cancelled")
+        .reduce((sum, o) => sum + o.total, 0);
     box.textContent = orders.length ? "" : "No orders yet.";
 
     for (const o of orders) {
@@ -62,6 +65,23 @@ function showOrders(snapshot) {
             line.textContent = text;
             card.append(line);
         }
+
+        const select = document.createElement("select");
+        select.style.cssText = "padding:10px;font-size:16px;";
+        for (const status of ["Pending", "Shipped", "Delivered", "Cancelled"]) {
+            select.add(new Option(status));
+        }
+        select.value = o.status || "Pending";
+        select.addEventListener("change", async () => {
+            try {
+                await updateDoc(doc(db, "orders", o.id), { status: select.value });
+            } catch (error) {
+                console.error(error);
+                alert("Status save nahi hua.");
+                select.value = o.status || "Pending";
+            }
+        });
+        card.append("Status: ", select);
         box.append(card);
     }
 }
