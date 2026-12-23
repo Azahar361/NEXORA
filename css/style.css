@@ -218,3 +218,38 @@ img { max-width: 100%; }
     .product-container .product-card { width: 100%; max-width: 340px; }
     #product-form input, #product-form select, #product-form button { width: 100%; min-width: 0; }
 }
+
+/* ===== Premium design ===== */
+header { position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+header nav a { transition: color .2s; }
+header nav a:hover { color: #f5a623; }
+
+.product-card { transition: transform .25s, box-shadow .25s; }
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(0,0,0,.12); }
+
+button, .btn { border-radius: 8px; cursor: pointer; transition: transform .2s, opacity .2s; }
+button:hover, .btn:hover { transform: translateY(-2px); opacity: .9; }
+
+input, select, textarea {
+    padding: 12px 14px; font-size: 16px; background: #fff;
+    border: 1px solid #d1d5db; border-radius: 8px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #f5a623; border-color: transparent; }
+input[type="radio"] { width: auto; }
+
+/* Dashboard form */
+#product-form {
+    max-width: 900px; margin: 20px auto 30px; padding: 24px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+#product-form button { padding: 12px 28px; background: #111827; color: #fff; border: 0; }
+
+/* Order cards: saaf, padhne layak text */
+#admin-orders .product-card, #order-details .product-card { border-left: 5px solid #f5a623; }
+#admin-orders .product-card:hover, #order-details .product-card:hover { transform: none; }
+#admin-orders p, #order-details p { color: #374151; font-size: 16px; font-weight: 500; }
+
+footer { background: #111827; color: #d1d5db; padding: 30px 15px; text-align: center; }
+footer a { color: #f5a623; text-decoration: none; margin: 0 8px; display: inline-block; }
+footer p { color: inherit; }
