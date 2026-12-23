@@ -18,19 +18,15 @@
     </header>
 
     <main class="products">
-        <div class="product-card" id="product" style="max-width:500px; margin:auto;"></div>
+        <div class="product-card" id="product" style="max-width:500px; margin:auto;">Loading...</div>
     </main>
 
     <script src="../js/cart.js"></script>
-    <script>
+    <script type="module">
+        import { db } from "../js/firebase.js";
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
         const name = new URLSearchParams(location.search).get("name");
-        const list = JSON.parse(localStorage.getItem("nexoraProducts")) || [
-            {"name":"Smart Watch","price":1999,"image":"watch.jpg","category":"Fashion & Clothing"},
-            {"name":"Wireless Headphone","price":1499,"image":"Headphone.jpg","category":"Electronics","description":"Comfortable wireless headphone with clear sound"},
-            {"name":"Sports Shoes","price":2499,"image":"Shoes.jpg","category":"Footwear"},
-            {"name":"Luxury Perfume","price":999,"image":"Perfume.jpg","category":"Beauty"}
-        ];
-        const p = list.find(item => item.name === name);
         const box = document.getElementById("product");
 
         function add(tag, text) {
@@ -40,18 +36,27 @@
             return element;
         }
 
-        if (p) {
-            const image = add("img", "");
-            image.src = p.image
-                ? "../images/" + encodeURIComponent(p.image)
-                : "https://placehold.co/300x250?text=" + encodeURIComponent(p.name);
-            image.alt = p.name;
-            add("h2", p.name);
-            add("p", "₹" + p.price);
-            add("div", p.description || "Description jald aa rahi hai.").style.margin = "15px 0";
-            add("button", "Add to Cart").addEventListener("click", () => addToCart(p.name, p.price));
-        } else {
-            add("p", "Product not found.");
+        try {
+            const snapshot = await getDocs(collection(db, "products"));
+            const p = snapshot.docs.map(d => d.data()).find(item => item.name === name);
+            box.textContent = "";
+
+            if (p) {
+                const image = add("img", "");
+                image.src = p.image
+                    ? "../images/" + encodeURIComponent(p.image)
+                    : "https://placehold.co/300x250?text=" + encodeURIComponent(p.name);
+                image.alt = p.name;
+                add("h2", p.name);
+                add("p", "₹" + p.price);
+                add("div", p.description || "").style.margin = "15px 0";
+                add("button", "Add to Cart").addEventListener("click", () => addToCart(p.name, p.price));
+            } else {
+                add("p", "Product not found.");
+            }
+        } catch (error) {
+            console.error(error);
+            box.textContent = "Product load nahi hua.";
         }
     </script>
 </body>
