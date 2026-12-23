@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>NEXORA ADMIN</h2>
+        <nav>
+            <a href="../index.html">Website</a>
+            <a href="shop.html">Shop</a>
+            <a href="orders.html">Orders</a>
+        </nav>
+    </header>
+
+    <main class="products">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to NEXORA Administration Panel</p>
+
+        <div class="product-container">
+            <div class="product-card">
+                <h3>Total Products</h3>
+                <h2 id="total-products">0</h2>
+            </div>
+            <div class="product-card">
+                <h3>Total Orders</h3>
+                <h2 id="total-orders">0</h2>
+            </div>
+            <div class="product-card">
+                <h3>Total Sales</h3>
+                <h2 id="total-sales">₹0</h2>
+            </div>
+        </div>
+
+        <h2 style="margin-top:40px;">Recent Orders</h2>
+        <div id="admin-orders"></div>
+
+        <h2 style="margin-top:40px;">Manage Products</h2>
+        <form id="product-form">
+            <input name="title" placeholder="Product name" required>
+            <input name="price" type="number" min="1" placeholder="Price" required>
+            <input name="image" placeholder="Image file name, jaise watch.jpg">
+            <select name="category" required>
+                <option value="">Select category</option>
+                <option>Fashion & Clothing</option>
+                <option>Electronics</option>
+                <option>Footwear</option>
+                <option>Accessories</option>
+                <option>Home & Lifestyle</option>
+                <option>Beauty</option>
+            </select>
+            <input name="description" placeholder="Product description">
+            <button type="submit">Save Product</button>
+        </form>
+        <div class="product-container" id="admin-products"></div>
+    </main>
+
+    <script src="../js/admin.js"></script>
+    <script src="../js/products.js"></script>
+</body>
+</html>

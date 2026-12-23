@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Product</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h2>NEXORA</h2>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <main class="products">
+        <div class="product-card" id="product" style="max-width:500px; margin:auto;"></div>
+    </main>
+
+    <script src="../js/cart.js"></script>
+    <script>
+        const name = new URLSearchParams(location.search).get("name");
+        const list = JSON.parse(localStorage.getItem("nexoraProducts")) || [
+            {"name":"Smart Watch","price":1999,"image":"watch.jpg","category":"Fashion & Clothing"},
+            {"name":"Wireless Headphone","price":1499,"image":"Headphone.jpg","category":"Electronics","description":"Comfortable wireless headphone with clear sound"},
+            {"name":"Sports Shoes","price":2499,"image":"Shoes.jpg","category":"Footwear"},
+            {"name":"Luxury Perfume","price":999,"image":"Perfume.jpg","category":"Beauty"}
+        ];
+        const p = list.find(item => item.name === name);
+        const box = document.getElementById("product");
+
+        function add(tag, text) {
+            const element = document.createElement(tag);
+            element.textContent = text;
+            box.append(element);
+            return element;
+        }
+
+        if (p) {
+            const image = add("img", "");
+            image.src = p.image
+                ? "../images/" + encodeURIComponent(p.image)
+                : "https://placehold.co/300x250?text=" + encodeURIComponent(p.name);
+            image.alt = p.name;
+            add("h2", p.name);
+            add("p", "₹" + p.price);
+            add("div", p.description || "Description jald aa rahi hai.").style.margin = "15px 0";
+            add("button", "Add to Cart").addEventListener("click", () => addToCart(p.name, p.price));
+        } else {
+            add("p", "Product not found.");
+        }
+    </script>
+</body>
+</html>

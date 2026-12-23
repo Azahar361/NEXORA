@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Contact</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        form { max-width: 450px; margin: 20px auto; display: flex; flex-direction: column; gap: 12px; }
+        input, textarea, button { padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
+        button { background: #111827; color: #fff; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>NEXORA</h2>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="products">
+        <h2>Contact Us</h2>
+        <form action="https://formspree.io/f/mqpbgboe" method="POST">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email" required>
+            <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </main>
+</body>
+</html>

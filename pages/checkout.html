@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Checkout</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>NEXORA</h2>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <main class="products">
+        <h2>Checkout</h2>
+
+        <form id="checkout-form">
+
+            <input type="text" placeholder="Full Name" required>
+            <br><br>
+
+            <input type="tel" placeholder="Mobile Number" required>
+            <br><br>
+
+            <textarea placeholder="Complete Delivery Address" required></textarea>
+            <br><br>
+
+<h3 style="margin-bottom: 15px;">Select Payment Method</h3>
+
+<label>
+    <input type="radio" name="payment" value="COD" checked>
+    Cash on Delivery
+</label>
+
+<br><br>
+
+<label>
+    <input type="radio" name="payment" value="Demo Online Payment">
+    Demo Online Payment
+</label>
+
+<br><br>
+
+            <button type="submit">Place Order</button>
+
+        </form>
+    </main>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>
