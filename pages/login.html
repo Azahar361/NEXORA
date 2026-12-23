@@ -3,18 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | NEXORA</title>
+    <title>NEXORA | My Account</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .box { max-width: 360px; margin: auto; display: flex; flex-direction: column; gap: 12px; }
+        .box button { padding: 12px; background: #111827; color: #fff; border: 0; }
+    </style>
 </head>
 <body>
-    <header class="header">
-        <a class="logo" href="../index.html">NEXORA</a>
-        <nav class="navbar"><a href="../index.html">Home</a><a href="shop.html">Shop</a></nav>
+    <header>
+        <h2>NEXORA</h2>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="cart.html">Cart</a>
+            <a href="orders.html">My Orders</a>
+        </nav>
     </header>
-    <main class="categories">
-        <h1>Login</h1>
-        <p>This page will be developed in a later phase.</p>
+
+    <main class="products">
+        <h1>My Account</h1>
+
+        <form class="box" id="auth-form" hidden>
+            <input id="name" placeholder="Name (sirf naye account ke liye)">
+            <input id="email" type="email" placeholder="Email" required>
+            <input id="password" type="password" placeholder="Password (kam se kam 8)" minlength="8" required>
+            <button value="login">Login</button>
+            <button value="signup">Create Account</button>
+            <a href="#" id="forgot">Forgot password?</a>
+        </form>
+
+        <div class="box" id="account" hidden>
+            <p id="welcome"></p>
+            <button id="logout">Logout</button>
+        </div>
     </main>
-    <script src="../js/app.js"></script>
+
+    <script type="module">
+        import { auth } from "../js/firebase.js";
+        import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail,
+            updateProfile, onAuthStateChanged, signOut }
+            from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        const form = document.getElementById("auth-form");
+        const account = document.getElementById("account");
+        const welcome = document.getElementById("welcome");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const fullName = document.getElementById("name");
+
+        function greet(user) {
+            welcome.textContent = "Welcome, " + (user.displayName || user.email);
+        }
+
+        onAuthStateChanged(auth, user => {
+            form.hidden = !!user;
+            account.hidden = !user;
+            form.style.display = user ? "none" : "";
+            account.style.display = user ? "" : "none";
+            if (user) greet(user);
+        });
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            try {
+                if (event.submitter?.value === "signup") {
+                    const name = fullName.value.trim();
+                    const result = await createUserWithEmailAndPassword(auth, email.value, password.value);
+                    await updateProfile(result.user, { displayName: name });
+                    greet(result.user);
+                } else {
+                    await signInWithEmailAndPassword(auth, email.value, password.value);
+                }
+                form.reset();
+            } catch (error) {
+                console.error(error);
+                alert(event.submitter?.value === "signup"
+                    ? "Account nahi bana. Email check karo, ya shayad account pehle se hai."
+                    : "Login failed. Email ya password check karo.");
+            }
+        });
+
+        document.getElementById("forgot").addEventListener("click", async event => {
+            event.preventDefault();
+            if (!email.value) return alert("Pehle apna email likho.");
+            try {
+                await sendPasswordResetEmail(auth, email.value);
+                alert("Agar account hai to reset link email par jayega. Spam bhi check karo.");
+            } catch (error) {
+                alert("Link nahi bheja ja saka. Email check karo.");
+            }
+        });
+
+        document.getElementById("logout").addEventListener("click", () => signOut(auth));
+    </script>
 </body>
 </html>
