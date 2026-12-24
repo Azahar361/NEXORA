@@ -28,8 +28,29 @@ document.querySelector(".hero").outerHTML = `
 // purana category section chhupao
 document.getElementById("categories").closest("section").style.display = "none";
 
-const categories = [["🛍️", "All"], ["👕", "Fashion & Clothing"], ["📱", "Electronics"],
-    ["👟", "Footwear"], ["⌚", "Accessories"], ["🏠", "Home & Lifestyle"], ["💄", "Beauty"]];
+const categories = [
+    ["✨", "Discover"],
+    ["🧥", "Style & Fashion"],
+    ["📱", "Smartphones"],
+    ["💻", "Tech Zone"],
+    ["💅", "Beauty Care"],
+    ["🪴", "Home Decor"],
+    ["🧊", "Home Appliances"],
+    ["🧸", "Kids & Baby"],
+    ["🍫", "Food & Snacks"],
+    ["🚘", "Car Accessories"],
+    ["🏸", "Sports & Fitness"],
+    ["🛋️", "Furniture"],
+    ["📖", "Books & Learning"],
+    ["🛵", "Two Wheelers"],
+    ["🎧", "Audio & Music"],
+    ["⌚", "Watches"],
+    ["💎", "Jewellery"],
+    ["🎒", "Bags & Backpacks"],
+    ["🎮", "Gaming"],
+    ["🐾", "Pet Supplies"],
+    ["🎁", "Gift Collection"]
+];
 
 for (const [icon, name] of categories) {
     const button = document.createElement("button");
