@@ -20,6 +20,23 @@ function decorate() {
                   <span style="color:#16a34a;font-size:14px">${off}% off</span>`);
         }
 
+        // khali stock = koi limit nahi, 0 = khatam
+        const stock = p.stock ? Number(p.stock) : null;
+
+        if (stock === 0) {
+            addButton.textContent = "Out of Stock";
+            addButton.disabled = true;
+            addButton.style.cssText += "background:#9ca3af;cursor:not-allowed;";
+            continue;
+        }
+
+        if (stock > 0 && stock <= 5) {
+            const note = document.createElement("div");
+            note.textContent = `Sirf ${stock} bache hain`;
+            note.style.cssText = "color:#dc2626;font-size:14px;margin-bottom:6px;";
+            price.after(note);
+        }
+
         const buy = document.createElement("button");
         buy.textContent = "⚡ Buy Now";
         buy.style.cssText = "margin:4px;padding:12px 22px;background:#f5a623;color:#111827;border:0;font-weight:bold;";

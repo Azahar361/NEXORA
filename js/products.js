@@ -13,7 +13,7 @@ const box = shopBox || adminBox || wishBox;
 const form = document.getElementById("product-form");
 const search = document.getElementById("search");
 const filter = document.getElementById("category-filter");
-const fields = ["price", "mrp", "image", "category", "description", "more", "specs"];
+const fields = ["price", "mrp", "stock", "image", "category", "description", "more", "specs"];
 
 function makeButton(text, action) {
     const button = document.createElement("button");
