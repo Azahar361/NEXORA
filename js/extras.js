@@ -153,3 +153,10 @@ addSection("🔥 Top Deals", all.filter(discount).sort((a, b) => discount(b) - d
 addSection("⭐ Top Rated", all.filter(p => stars(p) >= 4).sort((a, b) => stars(b) - stars(a)).slice(0, 4));
 addSection("🕘 Recently Viewed",
     (JSON.parse(localStorage.getItem("nexoraViewed")) || []).map(n => products.get(n)).filter(Boolean));
+
+    // computer par cards beech mein
+document.head.insertAdjacentHTML("beforeend", `<style>
+    @media (min-width:601px) {
+        .product-container { grid-template-columns:repeat(auto-fit,260px); justify-content:center; }
+    }
+</style>`);
