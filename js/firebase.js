@@ -11,6 +11,9 @@ const firebaseConfig = {
     appId: "1:698544980815:web:29ae96e76a80e4755fbb3a"
 };
 
-const app = initializeApp(firebaseConfig);
+// admin page ka login customer se alag
+const appName = location.pathname.includes("admin") ? "admin" : "[DEFAULT]";
+
+const app = initializeApp(firebaseConfig, appName);
 export const db = getFirestore(app);
 export const auth = getAuth(app);
