@@ -1,70 +1,337 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>NEXORA | Admin Dashboard</title>
+
     <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background:#f3f6fb;
+            margin:0;
+        }
+
+        header {
+            background:linear-gradient(120deg,#101827,#1c355c);
+            padding:18px 25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:15px;
+            color:white;
+        }
+
+        header h2 {
+            margin:0;
+            letter-spacing:2px;
+        }
+
+        header h2 span {
+            color:#f5a623;
+        }
+
+        header nav {
+            display:flex;
+            gap:22px;
+        }
+
+        header nav a {
+            color:white;
+            text-decoration:none;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        header nav a:hover {
+            color:#f5a623;
+        }
+
+        .admin-main {
+            max-width:1400px;
+            margin:auto;
+            padding:30px 22px;
+        }
+
+        .admin-welcome {
+            background:linear-gradient(120deg,#172b4d,#294c78);
+            color:white;
+            padding:30px;
+            border-radius:15px;
+            margin-bottom:25px;
+        }
+
+        .admin-welcome h1 {
+            margin:0 0 10px;
+            font-size:28px;
+        }
+
+        .admin-welcome p {
+            color:#dbeafe;
+            margin:0;
+        }
+
+        .admin-stats {
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:18px;
+            margin-bottom:35px;
+        }
+
+        .admin-stat {
+            background:white;
+            padding:22px;
+            border-radius:13px;
+            border:1px solid #e5eaf1;
+            box-shadow:0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .admin-stat p {
+            color:#64748b;
+            margin:0;
+            font-size:14px;
+        }
+
+        .admin-stat h2 {
+            color:#172b4d;
+            font-size:27px;
+            margin:12px 0 0;
+        }
+
+        .admin-section {
+            background:white;
+            border:1px solid #e5eaf1;
+            border-radius:14px;
+            padding:22px;
+            margin-bottom:28px;
+        }
+
+        .admin-section h2 {
+            color:#172b4d;
+            margin-top:0;
+        }
+
+        #product-form {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:15px;
+        }
+
+        #product-form input,
+        #product-form select,
+        #product-form textarea {
+            width:100%;
+            box-sizing:border-box;
+            padding:13px;
+            border:1px solid #dce3ec;
+            border-radius:8px;
+            outline:none;
+            font-size:14px;
+            background:#fff;
+        }
+
+        #product-form input:focus,
+        #product-form select:focus,
+        #product-form textarea:focus {
+            border-color:#f5a623;
+        }
+
+        #product-form textarea {
+            grid-column:1/-1;
+            resize:vertical;
+        }
+
+        #product-form button {
+            grid-column:1/-1;
+            padding:14px;
+            background:#172b4d;
+            color:white;
+            border:0;
+            border-radius:8px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        #product-form button:hover {
+            background:#f5a623;
+            color:#172b4d;
+        }
+
+        #admin-products,
+        #admin-orders {
+            margin-top:15px;
+        }
+
+        @media(max-width:650px) {
+            header {
+                justify-content:center;
+            }
+
+            header nav {
+                justify-content:center;
+                gap:14px;
+            }
+
+            .admin-main {
+                padding:18px 10px;
+            }
+
+            .admin-stats {
+                grid-template-columns:1fr;
+                gap:10px;
+            }
+
+            .admin-stat {
+                padding:17px;
+            }
+
+            .admin-welcome {
+                padding:22px;
+            }
+
+            .admin-welcome h1 {
+                font-size:22px;
+            }
+
+            .admin-section {
+                padding:14px;
+            }
+
+            #product-form {
+                grid-template-columns:1fr;
+            }
+
+            #product-form textarea,
+            #product-form button {
+                grid-column:auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
-        <h2>NEXORA ADMIN</h2>
+        <h2>NEX<span>ORA</span> ADMIN</h2>
+
         <nav>
-            <a href="../index.html">Website</a>
-            <a href="shop.html">Shop</a>
-            <a href="orders.html">Orders</a>
+            <a href="../index.html">🏠 Website</a>
+            <a href="shop.html">🛍️ Shop</a>
+            <a href="orders.html">📦 Orders</a>
         </nav>
     </header>
 
-    <main class="products">
-        <h1>Admin Dashboard</h1>
-        <p>Welcome to NEXORA Administration Panel</p>
+    <main class="admin-main">
 
-        <div class="product-container">
-            <div class="product-card">
-                <h3>Total Products</h3>
+        <section class="admin-welcome">
+            <h1>👑 Admin Dashboard</h1>
+            <p>Welcome to NEXORA Administration Panel</p>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="admin-stats">
+
+            <div class="admin-stat">
+                <p>🛍️ Total Products</p>
                 <h2 id="total-products">0</h2>
             </div>
-            <div class="product-card">
-                <h3>Total Orders</h3>
+
+            <div class="admin-stat">
+                <p>📦 Total Orders</p>
                 <h2 id="total-orders">0</h2>
             </div>
-            <div class="product-card">
-                <h3>Total Sales</h3>
+
+            <div class="admin-stat">
+                <p>💰 Total Sales</p>
                 <h2 id="total-sales">₹0</h2>
             </div>
-        </div>
 
-        <h2 style="margin-top:40px;">Recent Orders</h2>
-        <div id="admin-orders"></div>
+        </section>
 
-        <h2 style="margin-top:40px;">Manage Products</h2>
-        <form id="product-form">
-            <input name="title" placeholder="Product name" required>
-            <input name="price" type="number" min="1" placeholder="Price" required>
-            <input name="mrp" type="number" min="1" placeholder="MRP (optional)">
-            <input name="stock" type="number" min="0" placeholder="Stock (khali = unlimited)">
-            <input name="image" placeholder="Image file name, jaise watch.jpg">
-            <select name="category" required>
-                <option value="">Select category</option>
-                <option>Fashion & Clothing</option>
-                <option>Electronics</option>
-                <option>Footwear</option>
-                <option>Accessories</option>
-                <option>Home & Lifestyle</option>
-                <option>Beauty</option>
-            </select>
-            <input name="description" placeholder="Product description">
-            <input name="more" placeholder="Extra photos: watch2.jpg, watch3.jpg">
-            <textarea name="specs" rows="4" placeholder="Har line mein ek, jaise  Color: Black"></textarea>
-            
-            <button type="submit">Save Product</button>
-        </form>
-        <div class="product-container" id="admin-products"></div>
+        <!-- RECENT ORDERS -->
+
+        <section class="admin-section">
+            <h2>📦 Recent Orders</h2>
+            <div id="admin-orders"></div>
+        </section>
+
+        <!-- PRODUCT MANAGEMENT -->
+
+        <section class="admin-section">
+
+            <h2>➕ Manage Products</h2>
+
+            <form id="product-form">
+
+                <input name="title"
+                    placeholder="Product name" required>
+
+                <input name="price"
+                    type="number" min="1"
+                    placeholder="Selling Price" required>
+
+                <input name="mrp"
+                    type="number" min="1"
+                    placeholder="MRP (optional)">
+
+                <input name="stock"
+                    type="number" min="0"
+                    placeholder="Stock (empty = unlimited)">
+
+                <input name="image"
+                    placeholder="Image file name, e.g. watch.jpg">
+
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option>Fashion & Clothing</option>
+                    <option>Electronics</option>
+                    <option>Footwear</option>
+                    <option>Accessories</option>
+                    <option>Home & Lifestyle</option>
+                    <option>Beauty</option>
+                    <option>Smartphones</option>
+                    <option>Gaming</option>
+                    <option>Sports & Fitness</option>
+                    <option>Kitchen</option>
+                    <option>Books</option>
+                    <option>Jewellery</option>
+                </select>
+
+                <input name="description"
+                    placeholder="Product description">
+
+                <input name="more"
+                    placeholder="Extra photos: watch2.jpg, watch3.jpg">
+
+                <textarea name="specs"
+                    rows="4"
+                    placeholder="Specifications (one per line)"></textarea>
+
+                <button type="submit">
+                    💾 Save Product
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ALL PRODUCTS -->
+
+        <section class="admin-section">
+            <h2>🛍️ All Products</h2>
+            <div class="product-container" id="admin-products"></div>
+        </section>
+
     </main>
 
     <script type="module" src="../js/admin.js"></script>
     <script type="module" src="../js/products.js"></script>
+
 </body>
 </html>
