@@ -65,6 +65,7 @@ function render() {
                     editId = p.id;
                     form.elements.title.value = p.name;
                     form.elements.price.value = p.price;
+                    form.elements.mrp.value = p.mrp || "";
                     form.elements.image.value = p.image || "";
                     form.elements.category.value = p.category || "";
                     form.elements.description.value = p.description || "";
@@ -117,6 +118,7 @@ form?.addEventListener("submit", async event => {
     const product = {
         name: form.elements.title.value.trim(),
         price: Number(form.elements.price.value),
+        mrp: Number(form.elements.mrp.value) || 0,
         image: form.elements.image.value.trim(),
         category: form.elements.category.value,
         description: form.elements.description.value.trim()
