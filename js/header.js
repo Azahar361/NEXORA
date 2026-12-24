@@ -41,3 +41,45 @@ function updateCount() {
 }
 updateCount();
 setInterval(updateCount, 500);
+
+// ===== Level 1: grid, toast, mobile bar =====
+document.head.insertAdjacentHTML("beforeend", `<style>
+    .product-container { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; max-width:1200px; margin:auto; }
+    .product-container .product-card { width:auto; max-width:none; margin:0; padding:12px; }
+    .product-container .product-card img { width:100%; height:200px; object-fit:contain; }
+    .product-container .product-card h3 { font-size:16px; margin:8px 0; }
+    .product-container .product-card button { padding:9px 14px; margin:3px; font-size:14px; }
+    .nx-toast { position:fixed; left:50%; bottom:80px; transform:translateX(-50%); background:#111827; color:#fff; padding:12px 20px; border-radius:8px; z-index:100; text-align:center; }
+    .nx-bottom { display:none; }
+    @media (max-width:600px) {
+        .products { padding:20px 8px; }
+        .product-container { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+        .product-container .product-card { width:auto; max-width:none; padding:8px; }
+        .product-container .product-card img { height:130px; }
+        .product-container .product-card h3 { font-size:14px; }
+        .nx-links { display:none; }
+        body { padding-bottom:65px; }
+        .nx-bottom { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff; box-shadow:0 -2px 10px rgba(0,0,0,.12); }
+        .nx-bottom a { flex:1; text-align:center; padding:10px 0; color:#111827; text-decoration:none; font-size:12px; }
+    }
+</style>`);
+
+document.body.insertAdjacentHTML("beforeend", `
+    <nav class="nx-bottom">
+        <a href="${home}">🏠<br>Home</a>
+        <a href="${pages}wishlist.html">❤️<br>Wishlist</a>
+        <a href="${pages}cart.html">🛒<br>Cart</a>
+        <a href="${pages}orders.html">📦<br>Orders</a>
+        <a href="${pages}login.html">👤<br>Account</a>
+    </nav>`);
+
+// "added to cart" popup ki jagah toast
+const normalAlert = window.alert.bind(window);
+window.alert = message => {
+    if (!String(message).includes("added to cart")) return normalAlert(message);
+    const toast = document.createElement("div");
+    toast.className = "nx-toast";
+    toast.textContent = "✅ " + message;
+    document.body.append(toast);
+    setTimeout(() => toast.remove(), 2000);
+};
