@@ -5,23 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXORA | Product</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .thumbs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+        .thumbs img { width:70px; height:70px; object-fit:contain; border:1px solid #ddd; border-radius:8px; cursor:pointer; }
+        table { width:100%; margin-top:20px; text-align:left; border-collapse:collapse; }
+        td { padding:8px; border-bottom:1px solid #eee; }
+    </style>
 </head>
 <body>
-    <header>
-        <h2>NEXORA</h2>
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="wishlist.html">Wishlist</a>
-            <a href="cart.html">Cart</a>
-        </nav>
-    </header>
+    <header></header>
 
     <main class="products">
         <div class="product-card" id="product" style="max-width:500px; margin:auto;">Loading...</div>
     </main>
 
     <script src="../js/cart.js"></script>
+    <script src="../js/header.js"></script>
     <script type="module">
         import { db } from "../js/firebase.js";
         import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -29,10 +28,10 @@
         const name = new URLSearchParams(location.search).get("name");
         const box = document.getElementById("product");
 
-        function add(tag, text) {
+        function add(tag, text, parent = box) {
             const element = document.createElement(tag);
             element.textContent = text;
-            box.append(element);
+            parent.append(element);
             return element;
         }
 
@@ -41,26 +40,49 @@
             const p = snapshot.docs.map(d => d.data()).find(item => item.name === name);
             box.textContent = "";
 
-            if (p) {
-                const image = add("img", "");
-                image.src = p.image
-                    ? "../images/" + encodeURIComponent(p.image)
-                    : "https://placehold.co/300x250?text=" + encodeURIComponent(p.name);
-                image.alt = p.name;
+            if (!p) {
+                add("p", "Product not found.");
+            } else {
+                const photos = [p.image, ...(p.more || "").split(",")]
+                    .map(file => (file || "").trim()).filter(Boolean)
+                    .map(file => "../images/" + encodeURIComponent(file));
+
+                const main = add("img", "");
+                main.src = photos[0] || "https://placehold.co/300x250";
+                main.alt = p.name;
+
+                if (photos.length > 1) {
+                    const thumbs = add("div", "");
+                    thumbs.className = "thumbs";
+                    for (const src of photos) {
+                        const thumb = add("img", "", thumbs);
+                        thumb.src = src;
+                        thumb.alt = p.name;
+                        thumb.addEventListener("click", () => main.src = src);
+                    }
+                }
+
                 add("h2", p.name);
                 add("p", "₹" + p.price);
                 add("div", p.description || "").style.margin = "15px 0";
                 add("button", "Add to Cart").addEventListener("click", () => addToCart(p.name, p.price));
-            } else {
-                add("p", "Product not found.");
+
+                if (p.specs) {
+                    add("h3", "Specifications");
+                    const table = add("table", "");
+                    for (const line of p.specs.split("\n").filter(l => l.trim())) {
+                        const [key, ...rest] = line.split(":");
+                        const row = add("tr", "", table);
+                        add("td", key.trim(), row);
+                        add("td", rest.join(":").trim(), row);
+                    }
+                }
             }
         } catch (error) {
             console.error(error);
             box.textContent = "Product load nahi hua.";
         }
     </script>
-    <script src="../js/header.js"></script>
     <script type="module" src="../js/extras.js"></script>
-
 </body>
 </html>
