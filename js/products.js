@@ -1,13 +1,6 @@
 import { db } from "./firebase.js";
-import { collection, doc, addDoc, setDoc, deleteDoc, onSnapshot }
+import { collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot }
     from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-const defaults = [
-    { name: "Smart Watch", price: 1999, image: "watch.jpg", category: "Fashion & Clothing" },
-    { name: "Wireless Headphone", price: 1499, image: "Headphone.jpg", category: "Electronics", description: "Comfortable wireless headphone with clear sound" },
-    { name: "Sports Shoes", price: 2499, image: "Shoes.jpg", category: "Footwear" },
-    { name: "Luxury Perfume", price: 999, image: "Perfume.jpg", category: "Beauty" }
-];
 
 let products = [];
 let wishlist = JSON.parse(localStorage.getItem("nexoraWishlist")) || [];
@@ -20,6 +13,7 @@ const box = shopBox || adminBox || wishBox;
 const form = document.getElementById("product-form");
 const search = document.getElementById("search");
 const filter = document.getElementById("category-filter");
+const fields = ["price", "mrp", "image", "category", "description", "more", "specs"];
 
 function makeButton(text, action) {
     const button = document.createElement("button");
@@ -30,9 +24,7 @@ function makeButton(text, action) {
 }
 
 function toggleWish(name) {
-    wishlist = wishlist.includes(name)
-        ? wishlist.filter(n => n !== name)
-        : [...wishlist, name];
+    wishlist = wishlist.includes(name) ? wishlist.filter(n => n !== name) : [...wishlist, name];
     localStorage.setItem("nexoraWishlist", JSON.stringify(wishlist));
     render();
 }
@@ -47,7 +39,6 @@ function render() {
 
         const card = document.createElement("div");
         card.className = "product-card";
-
         const image = document.createElement("img");
         image.src = p.image
             ? "../images/" + encodeURIComponent(p.image)
@@ -64,20 +55,15 @@ function render() {
                 makeButton("Edit", () => {
                     editId = p.id;
                     form.elements.title.value = p.name;
-                    form.elements.price.value = p.price;
-                    form.elements.mrp.value = p.mrp || "";
-                    form.elements.image.value = p.image || "";
-                    form.elements.category.value = p.category || "";
-                    form.elements.description.value = p.description || "";
+                    for (const f of fields) {
+                        if (form.elements[f]) form.elements[f].value = p[f] || "";
+                    }
                     form.scrollIntoView();
                 }),
                 makeButton("Delete", async () => {
                     if (!confirm("Delete " + p.name + "?")) return;
-                    try {
-                        await deleteDoc(doc(db, "products", p.id));
-                    } catch (error) {
-                        alert("Delete nahi hua.");
-                    }
+                    try { await deleteDoc(doc(db, "products", p.id)); }
+                    catch (error) { alert("Delete nahi hua."); }
                 })
             );
         } else {
@@ -96,43 +82,25 @@ function render() {
     }
 
     if (wishBox && !box.children.length) box.textContent = "Your wishlist is empty.";
-
-    if (adminBox) {
-        document.getElementById("total-products").textContent = products.length;
-        if (!products.length) {
-            box.append(makeButton("Default products upload karo", async () => {
-                try {
-                    for (const [i, p] of defaults.entries()) {
-                        await setDoc(doc(db, "products", "default-" + i), { ...p, created: i });
-                    }
-                } catch (error) {
-                    alert("Upload nahi hua. Admin login check karo.");
-                }
-            }));
-        }
-    }
+    if (adminBox) document.getElementById("total-products").textContent = products.length;
 }
 
 form?.addEventListener("submit", async event => {
     event.preventDefault();
-    const product = {
-        name: form.elements.title.value.trim(),
-        price: Number(form.elements.price.value),
-        mrp: Number(form.elements.mrp.value) || 0,
-        image: form.elements.image.value.trim(),
-        category: form.elements.category.value,
-        description: form.elements.description.value.trim()
-    };
+    const product = { name: form.elements.title.value.trim() };
+    for (const f of fields) {
+        if (form.elements[f]) product[f] = form.elements[f].value.trim();
+    }
+    product.price = Number(product.price);
+    product.mrp = Number(product.mrp) || 0;
+
     try {
-        if (editId) {
-            const old = products.find(p => p.id === editId);
-            await setDoc(doc(db, "products", editId), { ...product, created: old?.created ?? Date.now() });
-        } else {
-            await addDoc(collection(db, "products"), { ...product, created: Date.now() });
-        }
+        if (editId) await updateDoc(doc(db, "products", editId), product);
+        else await addDoc(collection(db, "products"), { ...product, created: Date.now() });
         editId = null;
         form.reset();
     } catch (error) {
+        console.error(error);
         alert("Save nahi hua. Admin login check karo.");
     }
 });
