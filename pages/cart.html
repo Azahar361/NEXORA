@@ -4,9 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>NEXORA | Shopping Cart</title>
+
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/cart.css">
 </head>
+
 <body>
 
     <header>
@@ -19,15 +23,70 @@
         </nav>
     </header>
 
-    <main class="products">
-    <h2>My Shopping Cart</h2>
-    <div id="cart-items" class="product-container"></div>
-    <h2 id="cart-total">Total: ₹0</h2>
-    <button onclick="window.location.href='checkout.html'"
-        style="padding:12px 24px; background:#111827; color:#fff; border:0; border-radius:6px; cursor:pointer;">
-        Proceed to Checkout
-    </button>
-</main>
+    <main class="cart-page">
+
+        <div class="cart-heading">
+            <div>
+                <span class="cart-eyebrow">YOUR SHOPPING BAG</span>
+                <h1>My Shopping Cart</h1>
+                <p>Review your items before placing your order.</p>
+            </div>
+
+            <a href="shop.html" class="continue-shopping">
+                ← Continue Shopping
+            </a>
+        </div>
+
+        <div class="cart-layout">
+
+            <section class="cart-main">
+
+                <div class="cart-section-heading">
+                    <h2>Shopping Items</h2>
+                    <span>Secure Shopping</span>
+                </div>
+
+                <div id="cart-items" class="cart-items"></div>
+
+            </section>
+
+            <aside class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery</span>
+                    <span class="free-delivery">FREE</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div id="cart-total">Total: ₹0</div>
+
+                <button
+                    class="checkout-btn"
+                    onclick="window.location.href='checkout.html'">
+                    Proceed to Checkout →
+                </button>
+
+                <div class="secure-shopping">
+                    🔒 Secure and safe checkout
+                </div>
+
+                <a href="shop.html" class="back-shopping">
+                    Continue Shopping
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
 
     <script src="../js/cart.js"></script>
     <script src="../js/header.js"></script>
