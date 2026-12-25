@@ -288,3 +288,35 @@ body:has(#admin-orders) :has(> input[type="password"]) > button {
 body:has(#admin-orders) { background: linear-gradient(160deg, #f8fafc, #e8edf7); }
 
 body:has(#admin-orders) { min-height: 100vh; margin: 0; }
+
+/* ===== Premium Admin Dashboard ===== */
+
+/* stat cards */
+.product-card:has(#total-products), .product-card:has(#total-orders), .product-card:has(#total-sales) {
+    color: #fff; border-radius: 18px; box-shadow: 0 12px 28px rgba(17,24,39,.18);
+}
+.product-card:has(#total-products) { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+.product-card:has(#total-orders) { background: linear-gradient(135deg, #9a3412, #f59e0b); }
+.product-card:has(#total-sales) { background: linear-gradient(135deg, #065f46, #10b981); }
+.product-card:has(#total-products) *, .product-card:has(#total-orders) *, .product-card:has(#total-sales) * { color: #fff !important; }
+#total-products, #total-orders, #total-sales { font-size: 40px; }
+
+/* order cards */
+#admin-orders .product-card {
+    max-width: 800px; margin: 0 auto 20px; text-align: left;
+    padding: 24px 28px; border-radius: 16px; border-left: 6px solid #f59e0b;
+}
+#admin-orders p { margin: 6px 0; }
+#admin-orders p:first-child { font-size: 18px; font-weight: bold; color: #111827; }
+#admin-orders select { font-weight: bold; margin-left: 8px; }
+
+/* status ke hisaab se rang */
+#admin-orders .product-card:has(option:nth-child(2):checked) { border-left-color: #2563eb; }
+#admin-orders .product-card:has(option:nth-child(3):checked) { border-left-color: #16a34a; }
+#admin-orders .product-card:has(option:nth-child(4):checked) { border-left-color: #dc2626; }
+
+/* headings */
+body:has(#admin-orders) main > h2 {
+    display: table; margin: 50px auto 24px; padding-bottom: 8px; border-bottom: 4px solid #f5a623;
+}
+body:has(#admin-orders) main > p { color: #6b7280; margin-bottom: 30px; }
