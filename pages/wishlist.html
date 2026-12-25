@@ -5,6 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXORA | Wishlist</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* khaali wishlist wala box chauda */
+        #wishlist-products > :only-child:not(:has(button)) {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: 100%;
+            max-width: 600px;
+        }
+        .wish-shop {
+            display: table;
+            margin: 20px auto;
+            padding: 12px 28px;
+            background: #f5a623;
+            color: #111827;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        /* product hone par button chhupao */
+        main:has(#wishlist-products button) .wish-shop { display: none; }
+    </style>
 </head>
 <body>
     <header>
@@ -19,6 +40,7 @@
     <main class="products">
         <h2>My Wishlist</h2>
         <div class="product-container" id="wishlist-products"></div>
+        <a class="wish-shop" href="shop.html">Shop Now</a>
     </main>
     <script src="../js/cart.js"></script>
     <script type="module" src="../js/products.js"></script>
