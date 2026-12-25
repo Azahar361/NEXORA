@@ -286,3 +286,5 @@ body:has(#admin-orders) :has(> input[type="password"]) > button {
     background: linear-gradient(120deg, #111827, #1e3a8a) !important;
 }
 body:has(#admin-orders) { background: linear-gradient(160deg, #f8fafc, #e8edf7); }
+
+body:has(#admin-orders) { min-height: 100vh; margin: 0; }
