@@ -1,4 +1,3 @@
-
 const inPages = location.pathname.includes("/pages/");
 const pages = inPages ? "" : "pages/";
 const home = inPages ? "../index.html" : "index.html";
@@ -357,6 +356,17 @@ header {
     }
 }
 
+/* page ki form CSS se search box ko bachao */
+header form.nx-search { flex-direction:row !important; flex-wrap:nowrap !important; align-items:stretch;
+    height:45px !important; margin:0 !important; padding:0 !important; max-width:none !important; gap:0 !important; }
+header form.nx-search input { width:auto !important; height:100%; margin:0 !important; border:0 !important; border-radius:0 !important; }
+header form.nx-search button { width:auto !important; height:100%; margin:0 !important; padding:0 20px !important;
+    background:#f5a623 !important; border:0 !important; border-radius:0 !important; }
+
+/* Back button neeche */
+.nx-back-btn { top:auto; bottom:20px; }
+@media(max-width:600px) { .nx-back-btn { top:auto; bottom:90px; } }
+
 </style>`);
 
 
@@ -421,7 +431,8 @@ if(header) {
 
 // ===== BACK BUTTON =====
 
-if(!document.getElementById("nx-back-btn")) {
+// sirf /pages/ wale pages par, home par nahi
+if(inPages && !document.getElementById("nx-back-btn")) {
 
     document.body.insertAdjacentHTML("beforeend", `
         <button type="button"
@@ -431,26 +442,15 @@ if(!document.getElementById("nx-back-btn")) {
         </button>
     `);
 
+    document.getElementById("nx-back-btn").addEventListener("click", () => {
+        if(document.referrer.startsWith(location.origin) && history.length > 1) {
+            history.back();
+        } else {
+            location.href = home;
+        }
+    });
+
 }
-
-document.getElementById("nx-back-btn").addEventListener("click", () => {
-
-    let sameWebsite = false;
-
-    try {
-        sameWebsite = document.referrer &&
-            new URL(document.referrer).origin === location.origin;
-    } catch(error) {
-        sameWebsite = false;
-    }
-
-    if(sameWebsite && history.length > 1) {
-        history.back();
-    } else {
-        location.href = home;
-    }
-
-});
 
 
 // ===== ACCOUNT DROPDOWN =====

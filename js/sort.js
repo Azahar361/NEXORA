@@ -24,9 +24,11 @@ function apply() {
     let visible = 0;
 
     for (const card of list.querySelectorAll(".product-card")) {
-        const line = card.querySelector("p");
+        // price wali line, category wali nahi
+        const line = card.querySelector(".nx-price");
+        if (!line) continue;
         const price = parseInt(line.firstChild.textContent.replace(/\D/g, ""), 10);
-        const off = parseInt(line.querySelector("span")?.textContent, 10) || 0;
+        const off = parseInt(card.querySelector(".nx-discount")?.textContent, 10) || 0;
         const show = price >= min && price <= max;
 
         card.style.display = show ? "" : "none";

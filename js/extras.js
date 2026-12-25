@@ -8,12 +8,15 @@ const checkout = location.pathname.includes("/pages/") ? "checkout.html" : "page
 function decorate() {
     for (const card of document.querySelectorAll(".product-card:not([data-nx])")) {
         const p = products.get(card.querySelector("h2, h3")?.textContent);
-        const price = card.querySelector("p");
-        const addButton = card.querySelector("button");
+        // shop page par price .nx-price mein hai
+        const shopPrice = card.querySelector(".nx-price");
+        const price = shopPrice || card.querySelector("p");
+        const addButton = card.querySelector(".nx-cart-btn") || card.querySelector("button");
         if (!p || !price || !addButton) continue;
         card.dataset.nx = "1";
 
-        if (p.mrp > p.price) {
+        // shop page par MRP pehle se dikhta hai, dobara mat jodo
+        if (p.mrp > p.price && !shopPrice) {
             const off = Math.round((p.mrp - p.price) / p.mrp * 100);
             price.insertAdjacentHTML("beforeend",
                 ` <s style="color:#9ca3af;font-size:14px">₹${Number(p.mrp)}</s>
@@ -46,7 +49,14 @@ function decorate() {
             localStorage.setItem("nexoraCart", JSON.stringify(cart));
             location.href = checkout;
         });
-        addButton.after(buy);
+        // shop page par buttons ki row ke neeche
+        const row = addButton.closest(".nx-product-actions");
+        if (row) {
+            buy.style.cssText += "width:100%;margin:8px 0 0;border-radius:8px;";
+            row.after(buy);
+        } else {
+            addButton.after(buy);
+        }
     }
 }
 
@@ -76,7 +86,8 @@ function polish() {
         if (!p) continue;
         card.dataset.nx2 = "1";
 
-        if (p.mrp > p.price) {
+        // shop page par discount badge pehle se hai
+        if (p.mrp > p.price && !card.querySelector(".nx-discount")) {
             const badge = document.createElement("span");
             badge.className = "nx-badge";
             badge.textContent = Math.round((p.mrp - p.price) / p.mrp * 100) + "% OFF";
@@ -90,7 +101,9 @@ function polish() {
             title.after(rating);
         }
 
-        const heart = [...card.querySelectorAll("button")].find(b => ["❤️", "🤍"].includes(b.textContent));
+        // shop page ka heart button row mein hi rehne do
+        const heart = [...card.querySelectorAll("button")]
+            .find(b => ["❤️", "🤍"].includes(b.textContent) && !b.classList.contains("nx-wish-btn"));
         heart?.classList.add("nx-heart");
     }
 }
@@ -154,9 +167,57 @@ addSection("⭐ Top Rated", all.filter(p => stars(p) >= 4).sort((a, b) => stars(
 addSection("🕘 Recently Viewed",
     (JSON.parse(localStorage.getItem("nexoraViewed")) || []).map(n => products.get(n)).filter(Boolean));
 
-    // computer par cards beech mein
+// computer par cards beech mein
 document.head.insertAdjacentHTML("beforeend", `<style>
     @media (min-width:601px) {
         .product-container { grid-template-columns:repeat(auto-fit,260px); justify-content:center; }
+    }
+</style>`);
+
+// ===== Home cards par wishlist heart =====
+function addHearts() {
+    for (const card of document.querySelectorAll(".product-container .product-card")) {
+        const name = card.querySelector("h3")?.textContent;
+        const has = [...card.querySelectorAll("button")].some(b => ["❤️", "🤍"].includes(b.textContent));
+        if (!name || has) continue;
+
+        const read = () => JSON.parse(localStorage.getItem("nexoraWishlist")) || [];
+        const heart = document.createElement("button");
+        heart.className = "nx-heart";
+        heart.textContent = read().includes(name) ? "❤️" : "🤍";
+        heart.addEventListener("click", () => {
+            const list = read();
+            const saved = list.includes(name);
+            localStorage.setItem("nexoraWishlist",
+                JSON.stringify(saved ? list.filter(n => n !== name) : [...list, name]));
+            heart.textContent = saved ? "🤍" : "❤️";
+        });
+        card.append(heart);
+    }
+}
+
+new MutationObserver(addHearts).observe(document.body, { childList: true, subtree: true });
+addHearts();
+
+// ===== Shop card design =====
+document.head.insertAdjacentHTML("beforeend", `<style>
+    .product-card p.nx-product-category { font-size:12px !important; font-weight:600; color:#6b7280 !important; margin:10px 0 0; }
+    .product-card .nx-product-title { margin:4px 0; }
+    .product-card p.nx-stock { font-size:13px !important; margin:4px 0; }
+    .product-card .nx-product-actions button.nx-wish-btn { flex:none; width:48px; padding:0; margin:0;
+        background:#fff !important; border:1px solid #e5e7eb !important; }
+</style>`);
+
+// ===== Cards ek line mein =====
+document.head.insertAdjacentHTML("beforeend", `<style>
+    .product-container .product-card { display:flex; flex-direction:column; }
+    .product-card .nx-discount { position:absolute; top:10px; left:10px; z-index:2; margin:0; }
+    .product-card .nx-product-actions { margin-top:auto; }
+</style>`);
+
+// ===== Buttons ek line mein =====
+document.head.insertAdjacentHTML("beforeend", `<style>
+    .product-container .product-card:not(:has(.nx-product-actions)) > button:first-of-type {
+        margin-top:auto !important;
     }
 </style>`);

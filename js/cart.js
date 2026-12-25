@@ -1,4 +1,5 @@
 let cart = JSON.parse(localStorage.getItem("nexoraCart")) || [];
+const productImages = new Map();
 
 function saveCart() {
     localStorage.setItem("nexoraCart", JSON.stringify(cart));
@@ -31,11 +32,22 @@ function renderCart() {
         const card = document.createElement("div");
         card.className = "product-card";
 
+        // photo aur naam ek saath
+        const product = document.createElement("div");
+        product.style.cssText = "display:flex;align-items:center;gap:14px;flex:1;";
+
+        const image = document.createElement("img");
+        image.src = productImages.get(name) || "https://placehold.co/80x80?text=NEXORA";
+        image.alt = name;
+        image.style.cssText = "width:80px;height:80px;object-fit:contain;flex:none;margin:0;";
+
         const title = document.createElement("h3");
         title.textContent = name;
+        product.append(image, title);
+
         const info = document.createElement("p");
         info.textContent = `₹${price} × ${qty} = ₹${price * qty}`;
-        card.append(title, info);
+        card.append(product, info);
 
         const same = item => item.name === name && item.price === price;
         const actions = [
@@ -57,7 +69,32 @@ function renderCart() {
         cartItems.append(card);
     }
 
-    cartTotal.textContent = "Total: ₹" + cart.reduce((sum, item) => sum + item.price, 0);
+    const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+    cartTotal.textContent = "Total: ₹" + total;
+
+    const subtotal = document.getElementById("cart-subtotal");
+    if (subtotal) subtotal.textContent = "₹" + total;
+}
+
+// Firebase se product ki photo lao
+async function loadImages() {
+    if (!document.getElementById("cart-items")) return;
+
+    try {
+        const { db } = await import("./firebase.js");
+        const { collection, getDocs } =
+            await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
+        const snapshot = await getDocs(collection(db, "products"));
+
+        for (const doc of snapshot.docs) {
+            const { name, image } = doc.data();
+            if (image) productImages.set(name, "../images/" + encodeURIComponent(image));
+        }
+        renderCart();
+    } catch (error) {
+        console.error(error);
+    }
 }
 
 renderCart();
+loadImages();
