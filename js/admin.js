@@ -23,7 +23,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
     .nx-login { max-width:400px; margin:65px auto; flex-direction:column; gap:12px; padding:30px; background:#fff; border-radius:15px; text-align:center; }
 </style>`);
 
-// ===== Login =====
 main.style.display = "none";
 
 const login = document.createElement("form");
@@ -60,7 +59,6 @@ logout.textContent = "Logout ↗";
 logout.addEventListener("click", () => signOut(auth));
 main.prepend(logout);
 
-// ===== Orders =====
 function add(parent, tag, text, className) {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -86,8 +84,11 @@ function showOrders(snapshot) {
 
         const grid = add(card, "div", "", "nx-grid");
         const items = (o.items || []).map(i => `${i.name} (₹${i.price})`).join(", ");
-        for (const [label, value] of [["👤 Customer", o.name], ["📱 Mobile", o.mobile],
-            ["📍 Address", o.address], ["💳 Payment", o.payment], ["📅 Date", o.date], ["🛍️ Products", items]]) {
+        const details = [["👤 Customer", o.name], ["📱 Mobile", o.mobile], ["📍 Address", o.address],
+            ["💳 Payment", o.payment], ["📅 Date", o.date], ["🛍️ Products", items]];
+        if (o.request) details.push(["⚠️ " + o.request + " Request", o.reason]);
+
+        for (const [label, value] of details) {
             const cell = add(grid, "div", "");
             add(cell, "small", label);
             add(cell, "span", value || "N/A");
@@ -110,7 +111,6 @@ function showOrders(snapshot) {
     }
 }
 
-// ===== Auth =====
 onAuthStateChanged(auth, user => {
     if (stop) stop();
     stop = null;
