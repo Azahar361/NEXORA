@@ -411,3 +411,12 @@ window.alert = message => {
 
     setTimeout(() => toast.remove(), 2500);
 };
+
+// ===== Nayi categories (Shop filter) =====
+const catBox = document.getElementById("category-filter");
+if (catBox) {
+    for (const name of ["Smartphones", "Gaming", "Sports & Fitness", "Kitchen", "Books", "Jewellery"]) {
+        catBox.add(new Option(name));
+    }
+    catBox.value = new URLSearchParams(location.search).get("cat") || "";
+}

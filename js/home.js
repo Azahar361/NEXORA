@@ -1,6 +1,6 @@
 document.head.insertAdjacentHTML("beforeend", `<style>
     .nx-cats { display:flex; gap:28px; overflow-x:auto; background:#fff; padding:14px 20px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
-    .nx-cat { flex:none; margin:auto; background:none; border:0; cursor:pointer; font-size:14px; color:#111827; }
+    .nx-cat { flex:none; margin:auto; text-align:center; text-decoration:none; font-size:14px; color:#111827; }
     .nx-cat span { display:block; font-size:30px; margin-bottom:4px; }
     .nx-slider { margin:14px; border-radius:12px; overflow:hidden; }
     .nx-track { display:flex; transition:transform .6s; }
@@ -28,39 +28,17 @@ document.querySelector(".hero").outerHTML = `
 // purana category section chhupao
 document.getElementById("categories").closest("section").style.display = "none";
 
-const categories = [
-    ["✨", "Discover"],
-    ["🧥", "Style & Fashion"],
-    ["📱", "Smartphones"],
-    ["💻", "Tech Zone"],
-    ["💅", "Beauty Care"],
-    ["🪴", "Home Decor"],
-    ["🧊", "Home Appliances"],
-    ["🧸", "Kids & Baby"],
-    ["🍫", "Food & Snacks"],
-    ["🚘", "Car Accessories"],
-    ["🏸", "Sports & Fitness"],
-    ["🛋️", "Furniture"],
-    ["📖", "Books & Learning"],
-    ["🛵", "Two Wheelers"],
-    ["🎧", "Audio & Music"],
-    ["⌚", "Watches"],
-    ["💎", "Jewellery"],
-    ["🎒", "Bags & Backpacks"],
-    ["🎮", "Gaming"],
-    ["🐾", "Pet Supplies"],
-    ["🎁", "Gift Collection"]
-];
+const categories = [["🛍️", "All"], ["👕", "Fashion & Clothing"], ["💻", "Electronics"],
+    ["📱", "Smartphones"], ["🎮", "Gaming"], ["👟", "Footwear"], ["⌚", "Accessories"],
+    ["🏠", "Home & Lifestyle"], ["🍳", "Kitchen"], ["💄", "Beauty"], ["💍", "Jewellery"],
+    ["🏋️", "Sports & Fitness"], ["📚", "Books"]];
 
 for (const [icon, name] of categories) {
-    const button = document.createElement("button");
-    button.className = "nx-cat";
-    button.innerHTML = `<span>${icon}</span>${name}`;
-    button.addEventListener("click", () => {
-        [...document.querySelectorAll("#categories button")].find(b => b.textContent === name)?.click();
-        document.getElementById("list-title").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    document.querySelector(".nx-cats").append(button);
+    const link = document.createElement("a");
+    link.className = "nx-cat";
+    link.href = name === "All" ? "pages/shop.html" : "pages/shop.html?cat=" + encodeURIComponent(name);
+    link.innerHTML = `<span>${icon}</span>${name}`;
+    document.querySelector(".nx-cats").append(link);
 }
 
 let slide = 0;
