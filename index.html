@@ -10,6 +10,20 @@
                color: #fff; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
         footer a { color: inherit; margin: 0 8px; }
     </style>
+    <style>
+        .why { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:24px; }
+        .why div { width:220px; padding:20px; background:#fff; border-radius:12px; font-size:30px; box-shadow:0 4px 16px rgba(0,0,0,.07); }
+        .why b, .why span { display:block; font-size:15px; margin-top:8px; }
+        .why span { font-size:13px; color:#6b7280; }
+        .ft { background:#111827; color:#cbd5e1; padding:40px 20px 16px; text-align:left; }
+        .ft-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:24px; max-width:1100px; margin:auto; }
+        .ft h3 { color:#fff; margin:0; font-size:24px; }
+        .ft i { color:#f5a623; font-style:normal; }
+        .ft h4 { color:#f5a623; margin:0 0 12px; }
+        .ft .ft-cols a { display:block; margin:0 0 9px; text-decoration:none; }
+        .ft a:hover { color:#f5a623; }
+        .ft-copy { border-top:1px solid #374151; margin-top:28px; padding-top:16px; text-align:center; font-size:13px; }
+    </style>
 </head>
 <body>
 
@@ -44,12 +58,26 @@
         <section class="products" id="about">
             <h2>About NEXORA</h2>
             <p>NEXORA ek online shopping platform hai. Shop Smart. Live Better.</p>
+            <div class="why">
+                <div>💵<b>Cash on Delivery</b><span>Product milne par payment</span></div>
+                <div>↩️<b>7 Din Return</b><span>Shartein Return Policy mein</span></div>
+                <div>🚚<b>Free Delivery</b><span>Checkout par koi charge nahi</span></div>
+                <div>💳<b>Online Payment</b><span>Jald aa raha hai</span></div>
+                <div>🎧<b>Customer Support</b><span>Contact page se message karein</span></div>
+            
+            
+</div>
         </section>
     </main>
 
-    <footer>
-        <p><a href="#about">About</a> <a href="pages/shop.html">Shop</a> <a href="pages/orders.html">My Orders</a> <a href="pages/contact.html">Contact</a><a href="pages/privacy.html">Privacy Policy</a> <a href="pages/returns.html">Return Policy</a></p>
-        <p>© 2026 NEXORA. All Rights Reserved.</p>
+    <footer class="ft">
+        <div class="ft-cols">
+            <div><h3>NEX<i>ORA</i></h3><p>Shop Smart. Live Better.</p></div>
+            <div><h4>Shop</h4><a href="pages/shop.html">All Products</a><a href="pages/orders.html">My Orders</a></div>
+            <div><h4>Help</h4><a href="pages/contact.html">Contact</a><a href="pages/returns.html">Return Policy</a></div>
+            <div><h4>Company</h4><a href="pages/about.html">About</a><a href="pages/privacy.html">Privacy Policy</a></div>
+        </div>
+        <p class="ft-copy">© 2026 NEXORA. All Rights Reserved.</p>
     </footer>
 
     <script src="js/cart.js"></script>
@@ -110,6 +138,5 @@
     <script src="js/header.js"></script>
     <script src="js/home.js"></script>
     <script type="module" src="js/extras.js"></script>
-    
 </body>
 </html>
