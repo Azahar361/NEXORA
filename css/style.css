@@ -253,3 +253,36 @@ input[type="radio"] { width: auto; }
 footer { background: #111827; color: #d1d5db; padding: 30px 15px; text-align: center; }
 footer a { color: #f5a623; text-decoration: none; margin: 0 8px; display: inline-block; }
 footer p { color: inherit; }
+
+/* ===== Premium Admin Login ===== */
+body:has(#admin-orders) :has(> input[type="password"]) {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    width: calc(100% - 32px);
+    max-width: 400px !important;
+    margin: 60px auto !important;
+    padding: 40px 32px !important;
+    box-sizing: border-box;
+    text-align: center;
+    background: #fff !important;
+    border-radius: 20px !important;
+    border-top: 6px solid #f5a623 !important;
+    box-shadow: 0 20px 50px rgba(17,24,39,.15) !important;
+}
+body:has(#admin-orders) :has(> input[type="password"]) > * { margin: 0; }
+body:has(#admin-orders) :has(> input[type="password"]) > h2 { font-size: 28px; color: #111827; }
+body:has(#admin-orders) :has(> input[type="password"]) > p { color: #6b7280; margin-bottom: 8px; }
+body:has(#admin-orders) :has(> input[type="password"]) > input {
+    width: 100%; box-sizing: border-box; padding: 15px 16px !important;
+    background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px;
+}
+body:has(#admin-orders) :has(> input[type="password"]) > input:focus {
+    background: #fff; outline: 2px solid #f5a623;
+}
+body:has(#admin-orders) :has(> input[type="password"]) > button {
+    width: 100%; padding: 15px !important; font-size: 16px; font-weight: bold;
+    color: #fff !important; border: 0 !important; border-radius: 10px !important;
+    background: linear-gradient(120deg, #111827, #1e3a8a) !important;
+}
+body:has(#admin-orders) { background: linear-gradient(160deg, #f8fafc, #e8edf7); }
