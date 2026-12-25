@@ -3,19 +3,17 @@ const inPages = location.pathname.includes("/pages/");
 const pages = inPages ? "" : "pages/";
 const home = inPages ? "../index.html" : "index.html";
 
-// ===== PREMIUM NEXORA HEADER =====
+// ===== HEADER STYLES =====
 
 document.head.insertAdjacentHTML("beforeend", `<style>
 
-/* HEADER */
-
 header {
-    background: linear-gradient(120deg, #101827, #172b4d) !important;
-    padding: 17px 25px !important;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 18px rgba(0,0,0,.16);
+    background:linear-gradient(120deg,#101827,#172b4d) !important;
+    padding:17px 25px !important;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 18px rgba(0,0,0,.16);
 }
 
 .nx-bar {
@@ -52,13 +50,6 @@ header {
     background:#fff;
     border-radius:9px;
     overflow:hidden;
-    border:2px solid transparent;
-    transition:.3s;
-}
-
-.nx-search:focus-within {
-    border-color:#f5a623;
-    box-shadow:0 0 0 3px rgba(245,166,35,.15);
 }
 
 .nx-search input {
@@ -68,7 +59,6 @@ header {
     outline:none;
     padding:0 16px;
     font-size:14px;
-    background:transparent;
 }
 
 .nx-search button {
@@ -77,14 +67,9 @@ header {
     padding:0 20px;
     font-size:18px;
     cursor:pointer;
-    transition:.3s;
 }
 
-.nx-search button:hover {
-    background:#ffbd4a;
-}
-
-/* DESKTOP LINKS */
+/* NAVIGATION */
 
 .nx-links {
     display:flex;
@@ -98,12 +83,10 @@ header {
     font-size:14px;
     font-weight:600;
     white-space:nowrap;
-    transition:.3s;
 }
 
 .nx-links > a:hover {
     color:#f5a623;
-    transform:translateY(-2px);
 }
 
 #nx-count {
@@ -112,7 +95,6 @@ header {
     border-radius:50px;
     padding:3px 8px;
     font-size:12px;
-    font-weight:bold;
 }
 
 /* ACCOUNT DROPDOWN */
@@ -129,7 +111,6 @@ header {
     font-weight:700;
     cursor:pointer;
     padding:12px 5px;
-    white-space:nowrap;
 }
 
 .nx-account-btn:hover {
@@ -154,18 +135,6 @@ header {
 
 .nx-account.open .nx-account-menu {
     display:block;
-    animation:nxDropdown .2s ease;
-}
-
-@keyframes nxDropdown {
-    from {
-        opacity:0;
-        transform:translateY(-8px);
-    }
-    to {
-        opacity:1;
-        transform:translateY(0);
-    }
 }
 
 .nx-account-top {
@@ -174,8 +143,6 @@ header {
     align-items:center;
     padding:12px 22px 16px;
     border-bottom:1px solid #eee;
-    font-size:15px;
-    color:#444;
 }
 
 .nx-account-top a {
@@ -190,14 +157,11 @@ header {
     color:#444;
     text-decoration:none;
     font-size:15px;
-    font-weight:500;
-    transition:.2s;
 }
 
 .nx-account-menu > a:hover {
     background:#f3f6fa;
     color:#f5a623;
-    padding-left:29px;
 }
 
 /* PRODUCT GRID */
@@ -219,7 +183,7 @@ header {
     background:#fff;
     border:1px solid #e8eaf0;
     border-radius:13px;
-    transition:transform .3s, box-shadow .3s;
+    transition:.3s;
     overflow:hidden;
 }
 
@@ -232,30 +196,6 @@ header {
     width:100%;
     height:200px;
     object-fit:contain;
-    transition:transform .3s;
-}
-
-.product-container .product-card:hover img {
-    transform:scale(1.05);
-}
-
-.product-container .product-card h3 {
-    font-size:16px;
-    margin:12px 0;
-    color:#172033;
-}
-
-.product-container .product-card button {
-    padding:10px 14px;
-    margin:4px 2px;
-    border:0;
-    border-radius:7px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.product-container .product-card button:hover {
-    transform:translateY(-2px);
 }
 
 /* TOAST */
@@ -270,21 +210,32 @@ header {
     padding:14px 24px;
     border-radius:10px;
     z-index:9999;
-    box-shadow:0 6px 25px rgba(0,0,0,.2);
-    font-size:14px;
-    font-weight:600;
-    animation:nxToast .3s ease;
 }
 
-@keyframes nxToast {
-    from {
-        opacity:0;
-        transform:translate(-50%,15px);
-    }
-    to {
-        opacity:1;
-        transform:translate(-50%,0);
-    }
+/* GLOBAL BACK BUTTON */
+
+.nx-back-btn {
+    position:fixed;
+    top:115px;
+    bottom:auto;
+    left:20px;
+    z-index:998;
+    background:#172b4d;
+    color:#fff;
+    border:1px solid #f5a623;
+    border-radius:30px;
+    padding:12px 20px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 4px 15px rgba(0,0,0,.18);
+    transition:.3s;
+}
+
+.nx-back-btn:hover {
+    background:#f5a623;
+    color:#172b4d;
+    transform:translateY(-3px);
 }
 
 /* MOBILE NAVIGATION */
@@ -296,7 +247,6 @@ header {
 /* TABLET */
 
 @media(max-width:900px) {
-
     .nx-bar {
         gap:15px;
     }
@@ -346,11 +296,7 @@ header {
         position:fixed;
         top:75px;
         right:10px;
-        width:min(340px, calc(100vw - 20px));
-    }
-
-    .products {
-        padding:18px 7px;
+        width:min(340px,calc(100vw - 20px));
     }
 
     .product-container {
@@ -361,15 +307,10 @@ header {
 
     .product-container .product-card {
         padding:9px;
-        border-radius:10px;
     }
 
     .product-container .product-card img {
         height:135px;
-    }
-
-    .product-container .product-card h3 {
-        font-size:14px;
     }
 
     body {
@@ -397,17 +338,22 @@ header {
         text-decoration:none;
         font-size:11px;
         font-weight:600;
-        transition:.2s;
-    }
-
-    .nx-bottom a:hover {
-        color:#f5a623;
     }
 
     .nx-bottom .nx-nav-icon {
         display:block;
         font-size:21px;
         margin-bottom:4px;
+    }
+
+    /* MOBILE BACK BUTTON */
+
+    .nx-back-btn {
+        top:115px;
+        bottom:auto;
+        left:12px;
+        padding:10px 16px;
+        font-size:12px;
     }
 }
 
@@ -416,65 +362,98 @@ header {
 
 // ===== HEADER HTML =====
 
-document.querySelector("header").innerHTML = `
-    <div class="nx-bar">
+const header = document.querySelector("header");
 
-        <a class="nx-logo" href="${home}">
-            NEX<span>ORA</span>
-        </a>
+if(header) {
+    header.innerHTML = `
+        <div class="nx-bar">
 
-        <form class="nx-search" action="${pages}shop.html">
-            <input name="q" placeholder="Search products, brands & more...">
-            <button type="submit">🔍</button>
-        </form>
-
-        <nav class="nx-links">
-
-            <!-- ACCOUNT DROPDOWN -->
-
-            <div class="nx-account">
-
-                <button
-                    type="button"
-                    class="nx-account-btn"
-                    id="nx-account-btn"
-                    aria-expanded="false">
-                    👤 Login ▾
-                </button>
-
-                <div class="nx-account-menu">
-
-                    <div class="nx-account-top">
-                        <span>New customer?</span>
-                        <a href="${pages}login.html">Sign Up</a>
-                    </div>
-
-                    <a href="${pages}login.html">👤 My Profile</a>
-                    <a href="${pages}orders.html">📦 Orders</a>
-                    <a href="${pages}wishlist.html">♡ Wishlist</a>
-                    <a href="#">🏪 Become a Seller</a>
-                    <a href="#">🎁 Rewards</a>
-                    <a href="#">🎫 Gift Cards</a>
-                    <a href="#">🔔 Notification Preferences</a>
-                    <a href="#">🎧 24x7 Customer Care</a>
-
-                </div>
-
-            </div>
-
-            <a href="${pages}wishlist.html">♡ Wishlist</a>
-            <a href="${pages}orders.html">📦 Orders</a>
-            <a href="${pages}cart.html">
-                🛒 Cart <span id="nx-count">0</span>
+            <a class="nx-logo" href="${home}">
+                NEX<span>ORA</span>
             </a>
 
-        </nav>
+            <form class="nx-search" action="${pages}shop.html">
+                <input name="q"
+                    placeholder="Search products, brands & more...">
+                <button type="submit">🔍</button>
+            </form>
 
-    </div>
-`;
+            <nav class="nx-links">
+
+                <div class="nx-account">
+
+                    <button type="button"
+                        class="nx-account-btn"
+                        id="nx-account-btn">
+                        👤 Login ▾
+                    </button>
+
+                    <div class="nx-account-menu">
+
+                        <div class="nx-account-top">
+                            <span>New customer?</span>
+                            <a href="${pages}login.html">Sign Up</a>
+                        </div>
+
+                        <a href="${pages}login.html">👤 My Profile</a>
+                        <a href="${pages}orders.html">📦 Orders</a>
+                        <a href="${pages}wishlist.html">♡ Wishlist</a>
+                        <a href="#">🏪 Become a Seller</a>
+                        <a href="#">🎁 Rewards</a>
+                        <a href="#">🎫 Gift Cards</a>
+                        <a href="#">🔔 Notifications</a>
+                        <a href="#">🎧 Customer Care</a>
+
+                    </div>
+                </div>
+
+                <a href="${pages}wishlist.html">♡ Wishlist</a>
+                <a href="${pages}orders.html">📦 Orders</a>
+                <a href="${pages}cart.html">
+                    🛒 Cart <span id="nx-count">0</span>
+                </a>
+
+            </nav>
+        </div>
+    `;
+}
 
 
-// ===== ACCOUNT DROPDOWN FUNCTIONALITY =====
+// ===== BACK BUTTON =====
+
+if(!document.getElementById("nx-back-btn")) {
+
+    document.body.insertAdjacentHTML("beforeend", `
+        <button type="button"
+            class="nx-back-btn"
+            id="nx-back-btn">
+            ← Back
+        </button>
+    `);
+
+}
+
+document.getElementById("nx-back-btn").addEventListener("click", () => {
+
+    let sameWebsite = false;
+
+    try {
+        sameWebsite = document.referrer &&
+            new URL(document.referrer).origin === location.origin;
+    } catch(error) {
+        sameWebsite = false;
+    }
+
+    if(sameWebsite && history.length > 1) {
+        history.back();
+    } else {
+        location.href = home;
+    }
+
+});
+
+
+// ===== ACCOUNT DROPDOWN =====
 
 const account = document.querySelector(".nx-account");
 const accountBtn = document.getElementById("nx-account-btn");
@@ -482,35 +461,14 @@ const accountBtn = document.getElementById("nx-account-btn");
 if(account && accountBtn) {
 
     accountBtn.addEventListener("click", (e) => {
-
         e.stopPropagation();
-
-        const isOpen = account.classList.toggle("open");
-
-        accountBtn.setAttribute("aria-expanded", isOpen);
-
+        account.classList.toggle("open");
     });
 
     document.addEventListener("click", (e) => {
-
         if(!account.contains(e.target)) {
-
             account.classList.remove("open");
-            accountBtn.setAttribute("aria-expanded", "false");
-
         }
-
-    });
-
-    document.addEventListener("keydown", (e) => {
-
-        if(e.key === "Escape") {
-
-            account.classList.remove("open");
-            accountBtn.setAttribute("aria-expanded", "false");
-
-        }
-
     });
 
 }
@@ -518,14 +476,11 @@ if(account && accountBtn) {
 
 // ===== SEARCH =====
 
-const q = new URLSearchParams(location.search).get("q") || "";
+const searchInput = document.querySelector(".nx-search input");
 
-document.querySelector(".nx-search input").value = q;
-
-const shopSearch = document.getElementById("search");
-
-if(shopSearch) {
-    shopSearch.value = q;
+if(searchInput) {
+    searchInput.value =
+        new URLSearchParams(location.search).get("q") || "";
 }
 
 
@@ -533,7 +488,9 @@ if(shopSearch) {
 
 function updateCount() {
 
-    const cart = JSON.parse(localStorage.getItem("nexoraCart")) || [];
+    const cart = JSON.parse(
+        localStorage.getItem("nexoraCart")
+    ) || [];
 
     const count = document.getElementById("nx-count");
 
@@ -544,49 +501,52 @@ function updateCount() {
 }
 
 updateCount();
-
-setInterval(updateCount, 1000);
+setInterval(updateCount,1000);
 
 
 // ===== MOBILE BOTTOM NAVIGATION =====
 
-document.body.insertAdjacentHTML("beforeend", `
-    <nav class="nx-bottom">
+if(!document.querySelector(".nx-bottom")) {
 
-        <a href="${home}">
-            <span class="nx-nav-icon">🏠</span>
-            Home
-        </a>
+    document.body.insertAdjacentHTML("beforeend", `
+        <nav class="nx-bottom">
 
-        <a href="${pages}shop.html">
-            <span class="nx-nav-icon">🔍</span>
-            Explore
-        </a>
+            <a href="${home}">
+                <span class="nx-nav-icon">🏠</span>
+                Home
+            </a>
 
-        <a href="${pages}wishlist.html">
-            <span class="nx-nav-icon">❤️</span>
-            Wishlist
-        </a>
+            <a href="${pages}shop.html">
+                <span class="nx-nav-icon">🔍</span>
+                Explore
+            </a>
 
-        <a href="${pages}cart.html">
-            <span class="nx-nav-icon">🛒</span>
-            Cart
-        </a>
+            <a href="${pages}wishlist.html">
+                <span class="nx-nav-icon">❤️</span>
+                Wishlist
+            </a>
 
-        <a href="${pages}login.html">
-            <span class="nx-nav-icon">👤</span>
-            Account
-        </a>
+            <a href="${pages}cart.html">
+                <span class="nx-nav-icon">🛒</span>
+                Cart
+            </a>
 
-    </nav>
-`);
+            <a href="${pages}login.html">
+                <span class="nx-nav-icon">👤</span>
+                Account
+            </a>
+
+        </nav>
+    `);
+
+}
 
 
-// ===== PREMIUM CART TOAST =====
+// ===== CART TOAST =====
 
 const normalAlert = window.alert.bind(window);
 
-window.alert = message => {
+window.alert = (message) => {
 
     if(!String(message).toLowerCase().includes("added to cart")) {
         return normalAlert(message);
@@ -597,9 +557,9 @@ window.alert = message => {
     toast.className = "nx-toast";
     toast.textContent = "✓ " + message;
 
-    document.body.append(toast);
+    document.body.appendChild(toast);
 
-    setTimeout(() => toast.remove(), 2500);
+    setTimeout(() => toast.remove(),2500);
 
 };
 
@@ -618,11 +578,12 @@ if(catBox) {
         "Books",
         "Jewellery"
     ]) {
-
-        catBox.add(new Option(name));
-
+        if(![...catBox.options].some(option => option.value === name)) {
+            catBox.add(new Option(name));
+        }
     }
 
-    catBox.value = new URLSearchParams(location.search).get("cat") || "";
+    catBox.value =
+        new URLSearchParams(location.search).get("cat") || "";
 
 }
