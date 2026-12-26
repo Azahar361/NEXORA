@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Shop Smart. Live Better.</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{background:#f6f7fb;margin:0}
+.nx-wrap{max-width:1200px;margin:auto;padding:0 16px}
+.nx-top{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px;margin:22px 0;padding:56px;border-radius:32px;color:#fff;background:radial-gradient(circle at 80% 20%,#4f46e5,transparent 55%),radial-gradient(circle at 10% 100%,#b45309,transparent 45%),#0b1020}
+.nx-top h1{font-size:clamp(34px,6vw,66px);line-height:1.05;margin:0 0 16px;color:#fff;text-align:left}
+.nx-top p{color:#cbd5e1;font-size:18px;text-align:left}
+.nx-top a{display:inline-block;margin-top:14px;padding:15px 32px;border-radius:50px;background:#f5a623;color:#111827;font-weight:800;text-decoration:none}
+#nx-hero-img{width:100%;max-height:330px;object-fit:contain;background:#fff;border-radius:28px;padding:20px;box-sizing:border-box;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.nx-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nx-tiles a{padding:28px 20px;border-radius:22px;color:#fff;text-decoration:none;font-size:20px;font-weight:700;transition:.25s}
+.nx-tiles a:hover{transform:translateY(-6px)}
+.nx-title{font-size:30px;margin:44px 0 10px;text-align:left}
+.nx-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:44px 0}
+.nx-perks div{background:#fff;border-radius:18px;padding:22px;font-weight:700}
+.nx-perks small{display:block;color:#64748b;font-weight:400;margin-top:6px}
+footer{background:#0b1020;color:#cbd5e1;text-align:center;padding:36px 16px}
+footer a{color:#f5a623;margin:0 10px;text-decoration:none;display:inline-block}
+@media(max-width:700px){.nx-top{grid-template-columns:1fr;padding:28px 20px}.nx-tiles{grid-template-columns:1fr 1fr}.nx-perks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header></header>
+<main class="nx-wrap">
+  <section class="nx-top">
+    <div>
+      <h1>Shop Smart.<br>Live Better.</h1>
+      <p>Electronics, footwear, beauty aur bahut kuch, ek hi jagah.</p>
+      <a href="pages/shop.html">Shop Now →</a>
+    </div>
+    <img id="nx-hero-img" src="images/watch.jpg" alt="Featured product">
+  </section>
+
+  <section class="nx-tiles">
+    <a href="pages/shop.html?cat=Electronics" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)">Electronics →</a>
+    <a href="pages/shop.html?cat=Footwear" style="background:linear-gradient(135deg,#9a3412,#f59e0b)">Footwear →</a>
+    <a href="pages/shop.html?cat=Beauty" style="background:linear-gradient(135deg,#9d174d,#ec4899)">Beauty →</a>
+    <a href="pages/shop.html" style="background:linear-gradient(135deg,#065f46,#10b981)">All Products →</a>
+  </section>
+
+  <h2 class="nx-title">Featured Products</h2>
+  <div class="product-container" id="featured">Loading...</div>
+
+  <section id="about" class="nx-perks">
+    <div>Cash on Delivery<small>Product milne par payment</small></div>
+    <div>7 Din Return<small>Shartein Return Policy mein</small></div>
+    <div>Home Delivery<small>Har order par ₹49</small></div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="pages/shop.html">Shop</a><a href="pages/orders.html">My Orders</a><a href="pages/contact.html">Contact</a><a href="pages/privacy.html">Privacy Policy</a><a href="pages/returns.html">Return Policy</a></p>
+  <p>© 2026 NEXORA</p>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/header.js"></script>
+<script type="module">
+import { db } from "./js/firebase.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const box = document.getElementById("featured");
+const snapshot = await getDocs(collection(db, "products"));
+box.textContent = "";
+
+for (const d of snapshot.docs.slice(0, 8)) {
+    const p = d.data();
+    const card = document.createElement("div");
+    card.className = "product-card";
+    const link = document.createElement("a");
+    link.href = "pages/product.html?name=" + encodeURIComponent(p.name);
+    const image = document.createElement("img");
+    image.src = "images/" + encodeURIComponent(p.image || "");
+    image.alt = p.name;
+    link.append(image);
+    const title = document.createElement("h3");
+    title.textContent = p.name;
+    const price = document.createElement("p");
+    price.textContent = "₹" + p.price;
+    const button = document.createElement("button");
+    button.textContent = "Add to Cart";
+    button.style.cssText = "background:#111827;color:#fff;border:0;";
+    button.addEventListener("click", () => addToCart(p.name, p.price));
+    card.append(link, title, price, button);
+    box.append(card);
+}
+</script>
+<script type="module" src="js/extras.js"></script>
+</body>
+</html>
