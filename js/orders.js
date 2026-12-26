@@ -108,7 +108,18 @@ function printBill(o) {
     add(body, "p", "Customer: " + o.name + " (" + o.mobile + ")");
     add(body, "p", "Address: " + o.address);
     add(body, "hr", "");
-    for (const item of o.items) add(body, "p", item.name + " : ₹" + item.price);
+    
+    const groups = {};
+    for (const item of o.items) {
+        const key = item.name + " (₹" + item.price + ")";
+        groups[key] ||= { qty: 0, total: 0 };
+        groups[key].qty++;
+        groups[key].total += Number(item.price);
+    }
+    for (const [name, g] of Object.entries(groups)) {
+        add(body, "p", `${name} × ${g.qty} : ₹${g.total}`);
+    }
+
     add(body, "hr", "");
     if (o.subtotal) {
         add(body, "p", "Items: ₹" + o.subtotal);
