@@ -1,151 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXORA | Online Shopping</title>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        .btn { display: inline-block; margin: 6px; padding: 12px 22px; background: #111827;
-               color: #fff; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
-        footer a { color: inherit; margin: 0 8px; }
-    </style>
-    <style>
-        .why { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:24px; }
-        .why div { width:220px; padding:20px; background:#fff; border-radius:12px; font-size:30px; box-shadow:0 4px 16px rgba(0,0,0,.07); }
-        .why svg { width:34px; height:34px; fill:none; stroke:#f5a623; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-        .why b, .why span { display:block; font-size:15px; margin-top:8px; }
-        .why span { font-size:13px; color:#6b7280; }
-        .ft { background:#111827; color:#cbd5e1; padding:40px 20px 16px; text-align:left; }
-        .ft-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:24px; max-width:1100px; margin:auto; }
-        .ft h3 { color:#fff; margin:0; font-size:24px; }
-        .ft i { color:#f5a623; font-style:normal; }
-        .ft h4 { color:#f5a623; margin:0 0 12px; }
-        .ft .ft-cols a { display:block; margin:0 0 9px; text-decoration:none; }
-        .ft a:hover { color:#f5a623; }
-        .ft-copy { border-top:1px solid #374151; margin-top:28px; padding-top:16px; text-align:center; font-size:13px; }
-        .sale { max-width:1100px; margin:30px auto; padding:44px 20px; text-align:center; color:#fff; border-radius:16px; background:linear-gradient(120deg,#101827,#1e3a8a); }
-        .sale small { color:#f5a623; font-weight:bold; letter-spacing:3px; }
-        .sale h2 { color:#fff; margin:12px 0; font-size:30px; }
-        .sale p { color:#cbd5e1; }
-        .sale a { display:inline-block; margin-top:12px; padding:13px 28px; background:#f5a623; color:#111827; border-radius:8px; font-weight:bold; text-decoration:none; }
-        @media (max-width:600px) { .sale { margin:16px; } .sale h2 { font-size:23px; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Shop Smart. Live Better.</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{background:#fff;margin:0}
+.wrap{max-width:1480px;margin:auto;padding:0 20px}
+.strip{display:flex;gap:10px;overflow-x:auto;border-bottom:1px solid #eee;justify-content:safe center;scrollbar-width:none}
+.strip a{flex:none;width:96px;padding:14px 0 10px;text-align:center;text-decoration:none;color:#222;font-size:14px;border-bottom:3px solid transparent}
+.strip a:hover,.strip a.on{border-color:#2563eb;font-weight:700}
+.strip svg{display:block;margin:0 auto 6px;width:28px;height:28px}
+.row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.row>*{flex:none;scroll-snap-align:start;text-decoration:none}
+.banner{width:min(580px,88vw);height:280px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box;color:#111}
+.banner b{display:block;font-size:clamp(20px,3vw,28px);margin-bottom:8px}
+.banner img{width:44%;height:220px;object-fit:contain;background:#fff;border-radius:16px;padding:10px;box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px}
+.head h2{margin:0;text-align:left}
+.head button{width:44px;height:34px;border:0;border-radius:50px;background:#2563eb;color:#fff;font-size:20px;cursor:pointer;margin:0}
+.tile{width:230px;color:#111}
+.tile img{width:100%;height:260px;object-fit:contain;background:#f5f6f8;border-radius:10px;padding:14px;box-sizing:border-box}
+.tile b{display:block;margin-top:8px}
+footer{background:#111827;color:#cbd5e1;text-align:center;padding:30px 16px;margin-top:40px}
+footer a{color:#f5a623;margin:0 10px;text-decoration:none;display:inline-block}
+/* safed header, sirf home par */
+body.home header{background:#fff!important;border-bottom:1px solid #eee;box-shadow:none}
+body.home header .nx-logo,body.home header .nx-links>a,body.home header .nx-account-btn{color:#111827}
+body.home header form.nx-search{border:2px solid #60a5fa;border-radius:12px}
+@media(max-width:600px){.wrap{padding:0 10px}.banner{height:200px;padding:0 14px}.banner img{height:150px}.tile{width:150px}.tile img{height:170px}}
+</style>
 </head>
-<body>
+<body class="home">
+<header></header>
+<nav class="strip wrap" id="strip"></nav>
+<main class="wrap">
+  <div class="row" id="banners" style="margin-top:20px"></div>
+  <div class="head"><h2>Suggested For You</h2><button id="next" aria-label="Next">→</button></div>
+  <div class="row" id="suggested">Loading...</div>
+  <div id="about"></div>
+</main>
+<footer>
+  <p><a href="pages/shop.html">Shop</a><a href="pages/orders.html">My Orders</a><a href="pages/contact.html">Contact</a><a href="pages/privacy.html">Privacy Policy</a><a href="pages/returns.html">Return Policy</a></p>
+  <p>© 2026 NEXORA</p>
+</footer>
 
-    <header>
-        <h2>NEXORA</h2>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="pages/shop.html">Shop</a>
-            <a href="pages/wishlist.html">Wishlist</a>
-            <a href="pages/cart.html">Cart</a>
-            <a href="pages/login.html">Login</a>
-        </nav>
-    </header>
+<script src="js/cart.js"></script>
+<script src="js/header.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script type="module">
+import { db } from "./js/firebase.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    <main>
-        <section class="hero">
-            <h1>Shop Smart. Live Better.</h1>
-            <p>Discover amazing products at NEXORA.</p>
-            <a class="btn" href="pages/shop.html">Shop Now</a>
-        </section>
+const cats = [["For You","shopping-bag",""],["Fashion","shirt","Fashion & Clothing"],["Mobiles","smartphone","Smartphones"],
+["Electronics","laptop","Electronics"],["Beauty","sparkles","Beauty"],["Home","lamp","Home & Lifestyle"],
+["Footwear","footprints","Footwear"],["Gaming","gamepad-2","Gaming"],["Kitchen","cooking-pot","Kitchen"],
+["Sports","dumbbell","Sports & Fitness"],["Jewellery","gem","Jewellery"],["Books","book-open","Books"]];
+document.getElementById("strip").innerHTML = cats.map(([label,icon,value],i) =>
+  `<a class="${i ? "" : "on"}" href="${value ? "pages/shop.html?cat=" + encodeURIComponent(value) : "pages/shop.html"}"><i data-lucide="${icon}"></i>${label}</a>`).join("");
+window.lucide?.createIcons();
 
-        <section class="products">
-            <h2>Shop by Category</h2>
-            <div id="categories"></div>
-        </section>
+const snapshot = await getDocs(collection(db, "products"));
+const products = snapshot.docs.map(d => d.data());
+const colors = ["#fde9d9", "#e3ecff", "#e4f6e9", "#fbe4f0"];
 
-        <section class="products">
-            <h2 id="list-title">Featured Products</h2>
-            <div class="product-container" id="featured">Loading products...</div>
-        </section>
+function make(tag, parent, className, text = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+function picture(p, parent) {
+  const img = make("img", parent, "");
+  img.src = p.image ? "images/" + encodeURIComponent(p.image) : "https://placehold.co/300x300";
+  img.alt = p.name;
+}
+const link = p => "pages/product.html?name=" + encodeURIComponent(p.name);
 
-        <section class="products" id="about">
-            <h2>About NEXORA</h2>
-            <p>NEXORA ek online shopping platform hai. Shop Smart. Live Better.</p>
-            <div class="why">
-                <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><b>Cash on Delivery</b><span>Product milne par payment</span></div>
-                <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><b>7 Din Return</b><span>Shartein Return Policy mein</span></div>
-                <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h4v5H4zM16 14h4v5h-4z"/></svg><b>Customer Support</b><span>Contact page se message karein</span></div>
-            </div>
-        </section>
-    <section class="sale">
-            <small>NEXORA OFFER</small>
-            <h2>Chune hue products par 50% tak OFF</h2>
-            <p>Discount product ke hisaab se alag hai.</p>
-            <a href="pages/shop.html">Abhi Shop Karein →</a>
-        </section>
-    </main>
+const banners = document.getElementById("banners");
+products.forEach((p, i) => {
+  const a = make("a", banners, "banner");
+  a.href = link(p);
+  a.style.background = colors[i % colors.length];
+  const text = make("div", a, "");
+  make("b", text, "", p.name);
+  make("b", text, "", "₹" + p.price);
+  make("span", text, "", "Abhi dekhein →");
+  picture(p, a);
+});
 
-    <footer class="ft">
-        <div class="ft-cols">
-            <div><h3>NEX<i>ORA</i></h3><p>Shop Smart. Live Better.</p></div>
-            <div><h4>Shop</h4><a href="pages/shop.html">All Products</a><a href="pages/orders.html">My Orders</a></div>
-            <div><h4>Help</h4><a href="pages/contact.html">Contact</a><a href="pages/returns.html">Return Policy</a></div>
-            <div><h4>Company</h4><a href="pages/about.html">About</a><a href="pages/privacy.html">Privacy Policy</a></div>
-        </div>
-        <p class="ft-copy">© 2026 NEXORA. All Rights Reserved.</p>
-    </footer>
-
-    <script src="js/cart.js"></script>
-    <script type="module">
-        import { db } from "./js/firebase.js";
-        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-        const featured = document.getElementById("featured");
-        let list = [];
-
-        function make(tag, text, parent) {
-            const element = document.createElement(tag);
-            element.textContent = text;
-            parent.append(element);
-            return element;
-        }
-
-        function show(category) {
-            featured.textContent = "";
-            document.getElementById("list-title").textContent = category || "Featured Products";
-            const items = category ? list.filter(p => p.category === category) : list.slice(0, 4);
-
-            for (const p of items) {
-                const card = make("div", "", featured);
-                card.className = "product-card";
-                const link = make("a", "", card);
-                link.href = "pages/product.html?name=" + encodeURIComponent(p.name);
-                const image = make("img", "", link);
-                image.src = p.image
-                    ? "images/" + encodeURIComponent(p.image)
-                    : "https://placehold.co/300x250?text=" + encodeURIComponent(p.name);
-                image.alt = p.name;
-                make("h3", p.name, card);
-                make("p", "₹" + p.price, card);
-                const button = make("button", "Add to Cart", card);
-                button.className = "btn";
-                button.addEventListener("click", () => addToCart(p.name, p.price));
-            }
-            if (!items.length) make("p", "Is category mein abhi koi product nahi hai.", featured);
-        }
-
-        for (const name of ["All", "Fashion & Clothing", "Electronics", "Footwear",
-            "Accessories", "Home & Lifestyle", "Beauty"]) {
-            const button = make("button", name, document.getElementById("categories"));
-            button.className = "btn";
-            button.addEventListener("click", () => show(name === "All" ? "" : name));
-        }
-
-        try {
-            const snapshot = await getDocs(collection(db, "products"));
-            list = snapshot.docs.map(d => d.data()).sort((a, b) => a.created - b.created);
-            show("");
-        } catch (error) {
-            console.error(error);
-            featured.textContent = "Products load nahi hue.";
-        }
-    </script>
-    <script src="js/header.js"></script>
-    <script src="js/home.js"></script>
-    <script type="module" src="js/extras.js"></script>
+const row = document.getElementById("suggested");
+row.textContent = "";
+for (const p of products) {
+  const a = make("a", row, "tile");
+  a.href = link(p);
+  picture(p, a);
+  make("b", a, "", p.name);
+  make("span", a, "", "₹" + p.price);
+}
+document.getElementById("next").onclick = () => row.scrollBy({ left: row.clientWidth * 0.8 });
+setInterval(() => {
+  const end = banners.scrollLeft + banners.clientWidth >= banners.scrollWidth - 5;
+  banners.scrollTo({ left: end ? 0 : banners.scrollLeft + 600 });
+}, 4000);
+</script>
+<script type="module" src="js/extras.js"></script>
 </body>
 </html>
