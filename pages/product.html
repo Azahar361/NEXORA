@@ -1,90 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXORA | Product</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .thumbs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
-        .thumbs img { width:70px; height:70px; object-fit:contain; border:1px solid #ddd; border-radius:8px; cursor:pointer; }
-        table { width:100%; margin-top:20px; text-align:left; border-collapse:collapse; }
-        td { padding:8px; border-bottom:1px solid #eee; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Product</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body.prod{background:#f1f3f6;margin:0}
+body.prod header{background:#fff!important;border-bottom:1px solid #eee;box-shadow:none}
+body.prod header .nx-logo,body.prod header .nx-links>a,body.prod header .nx-account-btn{color:#111827}
+body.prod header form.nx-search{border:2px solid #60a5fa;border-radius:12px}
+body.prod main{max-width:1200px;margin:14px auto;padding:0 12px}
+#product.product-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:none;width:auto;margin:0;padding:26px;text-align:left;transform:none}
+.photo{position:sticky;top:100px;align-self:start;text-align:center}
+.photo>img{width:100%;height:420px;object-fit:contain}
+.thumbs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.thumbs img{width:68px;height:68px;object-fit:contain;border:1px solid #ddd;border-radius:10px;cursor:pointer}
+.info h2{font-size:30px;margin:0 0 10px;text-align:left}
+.info p{font-size:26px;font-weight:700;margin:8px 0}
+.info button{padding:15px 30px;margin:14px 10px 0 0!important;background:#111827;color:#fff;border:0}
+.info table{width:100%;border-collapse:collapse}
+.info td{padding:11px 4px;border-bottom:1px solid #eee}
+.info td:first-child{color:#64748b;width:40%}
+.perks{margin-top:20px;padding:14px;background:#f8fafc;border-radius:12px;line-height:1.9}
+@media(max-width:800px){
+  #product.product-card{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}
+  .photo{position:static}
+  .photo>img{height:280px}
+  body.prod header .nx-bar{flex-wrap:wrap;gap:12px}
+  body.prod header form.nx-search{flex:1 1 100%;order:3}
+}
+body.prod main>.product-card:not(#product){max-width:1200px!important;width:auto;margin:14px auto!important;transform:none}
+
+</style>
 </head>
-<body>
-    <header></header>
+<body class="prod">
+<header></header>
+<main><div class="product-card" id="product">Loading...</div></main>
 
-    <main class="products">
-        <div class="product-card" id="product" style="max-width:500px; margin:auto;">Loading...</div>
-    </main>
+<script src="../js/cart.js"></script>
+<script src="../js/header.js"></script>
+<script type="module">
+import { db } from "../js/firebase.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    <script src="../js/cart.js"></script>
-    <script src="../js/header.js"></script>
-    <script type="module">
-        import { db } from "../js/firebase.js";
-        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const name = new URLSearchParams(location.search).get("name");
+const box = document.getElementById("product");
 
-        const name = new URLSearchParams(location.search).get("name");
-        const box = document.getElementById("product");
+function add(parent, tag, text = "", className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  parent.append(element);
+  return element;
+}
 
-        function add(tag, text, parent = box) {
-            const element = document.createElement(tag);
-            element.textContent = text;
-            parent.append(element);
-            return element;
-        }
+const snapshot = await getDocs(collection(db, "products"));
+const p = snapshot.docs.map(d => d.data()).find(item => item.name === name);
+box.textContent = p ? "" : "Product not found.";
 
-        try {
-            const snapshot = await getDocs(collection(db, "products"));
-            const p = snapshot.docs.map(d => d.data()).find(item => item.name === name);
-            box.textContent = "";
+if (p) {
+  const photo = add(box, "div", "", "photo");
+  const info = add(box, "div", "", "info");
 
-            if (!p) {
-                add("p", "Product not found.");
-            } else {
-                const photos = [p.image, ...(p.more || "").split(",")]
-                    .map(file => (file || "").trim()).filter(Boolean)
-                    .map(file => "../images/" + encodeURIComponent(file));
+  const photos = [p.image, ...(p.more || "").split(",")]
+    .map(f => (f || "").trim()).filter(Boolean)
+    .map(f => "../images/" + encodeURIComponent(f));
+  const main = add(photo, "img");
+  main.src = photos[0] || "https://placehold.co/400x400";
+  main.alt = p.name;
+  if (photos.length > 1) {
+    const thumbs = add(photo, "div", "", "thumbs");
+    for (const src of photos) {
+      const thumb = add(thumbs, "img");
+      thumb.src = src;
+      thumb.alt = p.name;
+      thumb.onclick = () => main.src = src;
+    }
+  }
 
-                const main = add("img", "");
-                main.src = photos[0] || "https://placehold.co/300x250";
-                main.alt = p.name;
+  add(info, "h2", p.name);
+  add(info, "p", "₹" + p.price);
+  add(info, "div", p.description || "");
+  add(info, "button", "Add to Cart").onclick = () => addToCart(p.name, p.price);
+  add(info, "div", "💵 Cash on Delivery\n↩️ 7 din return (shartein lagu)\n🚚 Delivery charge ₹49", "perks").style.whiteSpace = "pre-line";
 
-                if (photos.length > 1) {
-                    const thumbs = add("div", "");
-                    thumbs.className = "thumbs";
-                    for (const src of photos) {
-                        const thumb = add("img", "", thumbs);
-                        thumb.src = src;
-                        thumb.alt = p.name;
-                        thumb.addEventListener("click", () => main.src = src);
-                    }
-                }
-
-                add("h2", p.name);
-                add("p", "₹" + p.price);
-                add("div", p.description || "").style.margin = "15px 0";
-                add("button", "Add to Cart").addEventListener("click", () => addToCart(p.name, p.price));
-
-                if (p.specs) {
-                    add("h3", "Specifications");
-                    const table = add("table", "");
-                    for (const line of p.specs.split("\n").filter(l => l.trim())) {
-                        const [key, ...rest] = line.split(":");
-                        const row = add("tr", "", table);
-                        add("td", key.trim(), row);
-                        add("td", rest.join(":").trim(), row);
-                    }
-                }
-            }
-        } catch (error) {
-            console.error(error);
-            box.textContent = "Product load nahi hua.";
-        }
-    </script>
-    <script type="module" src="../js/extras.js"></script>
-    <script type="module" src="../js/reviews.js"></script>
-
+  if (p.specs) {
+    add(info, "h3", "Specifications");
+    const table = add(info, "table");
+    for (const line of p.specs.split("\n").filter(l => l.trim())) {
+      const [key, ...rest] = line.split(":");
+      const row = add(table, "tr");
+      add(row, "td", key.trim());
+      add(row, "td", rest.join(":").trim());
+    }
+  }
+}
+</script>
+<script type="module" src="../js/reviews.js"></script>
+<script type="module" src="../js/extras.js"></script>
 </body>
 </html>

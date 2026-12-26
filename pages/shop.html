@@ -1,55 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXORA | Shop</title>
-    <link rel="stylesheet" href="../css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Shop</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body.shop{background:#f1f3f6;margin:0}
+body.shop header{background:#fff!important;border-bottom:1px solid #eee;box-shadow:none}
+body.shop header .nx-logo,body.shop header .nx-links>a,body.shop header .nx-account-btn{color:#111827}
+body.shop header form.nx-search{border:2px solid #60a5fa;border-radius:12px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;max-width:1480px;margin:14px auto;padding:0 14px;align-items:start}
+aside,.results{background:#fff;border-radius:12px;padding:18px}
+aside{position:sticky;top:100px}
+aside h3{margin:0 0 14px;text-align:left}
+aside select{width:100%;margin:0 0 14px!important;box-sizing:border-box}
+.results h2{margin:0 0 8px;text-align:left}
+body.shop .product-container{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));justify-content:start;padding:8px 0}
+@media(max-width:700px){
+  .layout{grid-template-columns:1fr;padding:0 8px}
+  aside{position:static;padding:12px}
+  .results{padding:10px}
+  body.shop .product-container{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.results{min-width:0;overflow:hidden}
+body.shop .product-container{grid-template-columns:repeat(auto-fill,minmax(200px,280px))}
+body.shop .product-container .product-card{width:100%;min-width:0;max-width:280px;box-sizing:border-box}
+@media(max-width:1000px){
+  body.shop header .nx-bar{flex-wrap:wrap;gap:12px}
+  body.shop header form.nx-search{flex:1 1 100%;order:3}
+  body.shop header .nx-links{margin-left:auto}
+}
+@media(max-width:700px){
+  body.shop .product-container{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+ 
+ *,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%}
+.layout,.results,body.shop header{width:100%;min-width:0}
+
+</style>
 </head>
-<body>
+<body class="shop">
+<header></header>
 
-    <header>
-        <h2>NEXORA</h2>
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="wishlist.html">Wishlist</a>
-            <a href="login.html">Login</a>
-            <a href="cart.html">Cart</a>
-        </nav>
-    </header>
+<main class="layout">
+  <aside>
+    <h3>Filters</h3>
+    <select id="category-filter">
+      <option value="">All Categories</option>
+      <option>Fashion & Clothing</option>
+      <option>Electronics</option>
+      <option>Footwear</option>
+      <option>Accessories</option>
+      <option>Home & Lifestyle</option>
+      <option>Beauty</option>
+    </select>
+    <div id="more-filters"></div>
+  </aside>
 
-<section class="products">
-    <h2>Our Latest Products</h2>
-<input id="search" style="display:none">
-<select id="category-filter" style="padding:12px; margin-bottom:20px;">
-    <option value="">All Categories</option>
-    <option>Fashion & Clothing</option>
-    <option>Electronics</option>
-    <option>Footwear</option>
-    <option>Accessories</option>
-    <option>Home & Lifestyle</option>
-    <option>Beauty</option>
-</select>
-
+  <section class="results">
+    <h2 id="heading">All Products</h2>
+    <input id="search" style="display:none">
     <div class="product-container" id="shop-products"></div>
-</section>
+  </section>
+</main>
 
-    <main class="hero">
-        <h1>Welcome to NEXORA Shop</h1>
-        <p>Explore our amazing collection of products.</p>
-    </main>
+<script src="../js/cart.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/sort.js"></script>
+<script>
+  // header ka search yahan lagao
+  const q = new URLSearchParams(location.search).get("q") || "";
+  document.getElementById("search").value = q;
+  if (q) document.getElementById("heading").textContent = 'Results for "' + q + '"';
 
-    <footer>
-        <p>© 2026 NEXORA. All Rights Reserved.</p>
-    </footer>
-
-   <script src="../js/cart.js"></script>
-   <script type="module" src="../js/products.js"></script>
-   <script src="../js/header.js"></script>
-   <script type="module" src="../js/extras.js"></script>
-   <script src="../js/sort.js"></script>
-
+  // price aur sort ko left filters mein le jao
+  document.getElementById("more-filters").append(
+    document.getElementById("nx-price"), document.getElementById("nx-sort"));
+</script>
+<script type="module" src="../js/products.js"></script>
+<script type="module" src="../js/extras.js"></script>
 </body>
 </html>
