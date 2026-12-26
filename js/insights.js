@@ -65,3 +65,47 @@ onAuthStateChanged(auth, user => {
         onSnapshot(collection(db, "products"), showLowStock, console.error)
     ];
 });
+
+// ===== Price check =====
+document.getElementById("nx-low").parentElement.insertAdjacentHTML("afterend", `
+    <section class="admin-section">
+        <h2>🛡️ Price Check (Pending orders)</h2>
+        <div id="nx-check">Checking...</div>
+    </section>`);
+
+let priceList = null;
+let orderList = null;
+
+function checkPrices() {
+    if (!priceList || !orderList) return;
+    const box = document.getElementById("nx-check");
+    box.textContent = "";
+
+    for (const o of orderList.filter(o => (o.status || "Pending") === "Pending")) {
+        const items = o.items || [];
+        const sum = items.reduce((s, i) => s + Number(priceList.get(i.name) ?? NaN), 0);
+        const discount = o.coupon === "NEXORA10" && sum >= 500
+            ? Math.min(Math.round(sum * 0.1), 200) : 0;
+        const expected = sum + ("delivery" in o ? 49 : 0) - discount;
+
+        if (o.total !== expected || items.some(i => i.price !== priceList.get(i.name))) {
+            const line = document.createElement("p");
+            line.textContent = `⚠️ ${o.orderId}: order mein ₹${o.total}, abhi ke price se `
+                + (Number.isNaN(expected) ? "product nahi mila" : "₹" + expected);
+            box.append(line);
+        }
+    }
+    if (!box.children.length) box.textContent = "✅ Sab pending orders ke price sahi hain.";
+}
+
+onAuthStateChanged(auth, user => {
+    if (user?.uid !== "ZhhHGvarUmTOCEZPL7wB4cV8LB03") return;
+    onSnapshot(collection(db, "products"), s => {
+        priceList = new Map(s.docs.map(d => [d.data().name, d.data().price]));
+        checkPrices();
+    }, console.error);
+    onSnapshot(collection(db, "orders"), s => {
+        orderList = s.docs.map(d => d.data());
+        checkPrices();
+    }, console.error);
+});
