@@ -1,95 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>NEXORA | Shopping Cart</title>
-
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/cart.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Cart</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body.cart{background:#f1f3f6;margin:0}
+body.cart header{background:#fff!important;border-bottom:1px solid #eee;box-shadow:none}
+body.cart header .nx-logo,body.cart header .nx-links>a,body.cart header .nx-account-btn{color:#111827}
+body.cart header form.nx-search{border:2px solid #60a5fa;border-radius:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;max-width:1150px;margin:14px auto;padding:0 12px;align-items:start}
+.panel{background:#fff;border-radius:12px;padding:20px}
+.panel h2{margin:0 0 14px;text-align:left}
+#cart-items .product-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:auto;max-width:none;margin:0;padding:16px 0;border:0;border-bottom:1px solid #eee;border-radius:0;box-shadow:none;text-align:left;transform:none}
+#cart-items img{width:84px;height:84px;object-fit:contain}
+#cart-items h3{flex:1;min-width:140px;margin:0;font-size:17px;text-align:left}
+#cart-items p{width:100%;margin:4px 0;font-size:17px}
+#cart-items button{padding:8px 16px;margin:0!important;background:#f3f4f6;color:#111827;border:1px solid #e5e7eb}
+aside{position:sticky;top:100px}
+.line{display:flex;justify-content:space-between;margin:12px 0}
+.line.total{border-top:1px dashed #ddd;padding-top:14px;font-size:19px;font-weight:700}
+#go{width:100%;padding:15px;border:0;background:#fb641b;color:#fff;font-weight:700;font-size:16px}
+#go:disabled{background:#cbd5e1}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+</style>
 </head>
+<body class="cart">
+<header></header>
+<main class="layout">
+  <section class="panel">
+    <h2>My Cart</h2>
+    <div id="cart-items"></div>
+  </section>
+  <aside class="panel">
+    <h2>Price Details</h2>
+    <div class="line"><span id="count">Items</span><span id="sub">₹0</span></div>
+    <div class="line"><span>Delivery</span><span id="fee">₹0</span></div>
+    <div class="line total"><span>Total</span><span id="all">₹0</span></div>
+    <p style="font-size:13px;color:#64748b">Coupon checkout par lagayein.</p>
+    <button id="go" onclick="location.href='checkout.html'">Proceed to Checkout</button>
+    <div id="cart-total" hidden></div>
+  </aside>
+</main>
 
-<body>
+<script src="../js/cart.js"></script>
+<script src="../js/header.js"></script>
+<script type="module">
+const box = document.getElementById("cart-items");
+let images = new Map();
 
-    <header>
-        <h2>NEXORA</h2>
-        <nav>
-            <a href="../index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
-        </nav>
-    </header>
+function refresh() {
+  const items = JSON.parse(localStorage.getItem("nexoraCart")) || [];
+  const sub = items.reduce((s, i) => s + Number(i.price), 0);
+  const fee = items.length ? 49 : 0;
+  document.getElementById("count").textContent = `Items (${items.length})`;
+  document.getElementById("sub").textContent = "₹" + sub;
+  document.getElementById("fee").textContent = "₹" + fee;
+  document.getElementById("all").textContent = "₹" + (sub + fee);
+  document.getElementById("go").disabled = !items.length;
 
-    <main class="cart-page">
+  for (const card of box.querySelectorAll(".product-card")) {
+    const file = images.get(card.querySelector("h3").textContent);
+    if (!file || card.querySelector("img")) continue;
+    const img = document.createElement("img");
+    img.src = "../images/" + encodeURIComponent(file);
+    img.alt = "";
+    card.prepend(img);
+  }
+}
+new MutationObserver(refresh).observe(box, { childList: true });
+refresh();
 
-        <div class="cart-heading">
-            <div>
-                <span class="cart-eyebrow">YOUR SHOPPING BAG</span>
-                <h1>My Shopping Cart</h1>
-                <p>Review your items before placing your order.</p>
-            </div>
-
-            <a href="shop.html" class="continue-shopping">
-                ← Continue Shopping
-            </a>
-        </div>
-
-        <div class="cart-layout">
-
-            <section class="cart-main">
-
-                <div class="cart-section-heading">
-                    <h2>Shopping Items</h2>
-                    <span>Secure Shopping</span>
-                </div>
-
-                <div id="cart-items" class="cart-items"></div>
-
-            </section>
-
-            <aside class="cart-summary">
-
-                <h2>Order Summary</h2>
-
-                <div class="summary-line">
-                    <span>Subtotal</span>
-                    <span id="cart-subtotal">₹0</span>
-                </div>
-
-                <div class="summary-line">
-                    <span>Delivery</span>
-                    <span class="free-delivery">FREE</span>
-                </div>
-
-                <div class="summary-divider"></div>
-
-                <div id="cart-total">Total: ₹0</div>
-
-                <button
-                    class="checkout-btn"
-                    onclick="window.location.href='checkout.html'">
-                    Proceed to Checkout →
-                </button>
-
-                <div class="secure-shopping">
-                    🔒 Secure and safe checkout
-                </div>
-
-                <a href="shop.html" class="back-shopping">
-                    Continue Shopping
-                </a>
-
-            </aside>
-
-        </div>
-
-    </main>
-
-    <script src="../js/cart.js"></script>
-    <script src="../js/header.js"></script>
-
+const { db } = await import("../js/firebase.js");
+const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
+const snapshot = await getDocs(collection(db, "products"));
+images = new Map(snapshot.docs.map(d => [d.data().name, d.data().image]));
+refresh();
+</script>
 </body>
 </html>
