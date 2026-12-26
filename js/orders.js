@@ -68,6 +68,11 @@ function show(orders, loggedIn) {
         add(card, "p", "Address: " + o.address);
         add(card, "p", "Date: " + o.date);
         if (loggedIn) addRequest(card, o);
+    
+        const bill = add(card, "button", "🧾 Download Bill");
+        bill.style.cssText = "padding:10px 18px;margin:6px;background:#172b4d;color:#fff;border:0;";
+        bill.addEventListener("click", () => printBill(o));
+
     }
 }
 
@@ -87,3 +92,30 @@ onAuthStateChanged(auth, user => {
         }
     );
 });
+
+function printBill(o) {
+    const win = window.open("", "_blank");
+    if (!win) return alert("Browser mein popup allow karo.");
+
+    win.document.title = "NEXORA-" + o.orderId;
+    const body = win.document.body;
+    body.style.cssText = "font-family:Arial;max-width:600px;margin:30px auto;padding:0 15px;";
+
+    add(body, "h1", "NEXORA");
+    add(body, "h3", "Order Receipt");
+    add(body, "p", "Order ID: " + o.orderId);
+    add(body, "p", "Date: " + o.date);
+    add(body, "p", "Customer: " + o.name + " (" + o.mobile + ")");
+    add(body, "p", "Address: " + o.address);
+    add(body, "hr", "");
+    for (const item of o.items) add(body, "p", item.name + " : ₹" + item.price);
+    add(body, "hr", "");
+    if (o.subtotal) {
+        add(body, "p", "Items: ₹" + o.subtotal);
+        add(body, "p", "Delivery: ₹" + o.delivery);
+        add(body, "p", "Discount: − ₹" + o.discount);
+    }
+    add(body, "h2", "Total: ₹" + o.total);
+    add(body, "p", "Payment: " + o.payment);
+    win.print();
+}
