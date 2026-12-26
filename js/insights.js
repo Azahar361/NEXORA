@@ -109,3 +109,34 @@ onAuthStateChanged(auth, user => {
         checkPrices();
     }, console.error);
 });
+
+// ===== Order search aur filter =====
+const orderBox = document.getElementById("admin-orders");
+
+orderBox.insertAdjacentHTML("beforebegin", `
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <input id="nx-find" placeholder="Order ID, naam ya mobile..." style="flex:1;min-width:200px;">
+        <select id="nx-status-filter">
+            <option value="">All Orders</option>
+            <option value="pending">Pending</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+    </div>`);
+
+const find = document.getElementById("nx-find");
+const statusFilter = document.getElementById("nx-status-filter");
+
+function filterOrders() {
+    const text = find.value.trim().toLowerCase();
+    for (const card of orderBox.querySelectorAll(".nx-order")) {
+        const matchText = card.textContent.toLowerCase().includes(text);
+        const matchStatus = !statusFilter.value || card.classList.contains(statusFilter.value);
+        card.style.display = matchText && matchStatus ? "" : "none";
+    }
+}
+
+find.addEventListener("input", filterOrders);
+statusFilter.addEventListener("change", filterOrders);
+new MutationObserver(filterOrders).observe(orderBox, { childList: true });
