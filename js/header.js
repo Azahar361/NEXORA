@@ -157,3 +157,85 @@ if (catBox) {
     }
     catBox.value = new URLSearchParams(location.search).get("cat") || "";
 }
+
+// ===== Premium look: step 1 =====
+document.head.insertAdjacentHTML("beforeend", `
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    body, input, select, textarea, button { font-family:'Inter', Arial, sans-serif !important; }
+    html { scroll-behavior:smooth; }
+    body { -webkit-font-smoothing:antialiased; }
+    h1, h2, h3 { letter-spacing:-0.4px; }
+
+    button, .btn { border-radius:10px !important; font-weight:600; transition:transform .2s, box-shadow .2s; }
+    button:not(:disabled):hover, .btn:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(17,24,39,.18); }
+    input:focus, select:focus, textarea:focus { outline:3px solid rgba(245,166,35,.35) !important; }
+
+    .product-container .product-card { border:1px solid #eef0f5 !important; border-radius:18px !important;
+        box-shadow:0 2px 10px rgba(17,24,39,.05); animation:nx-in .5s ease backwards; }
+    .product-container .product-card:hover { box-shadow:0 18px 40px rgba(17,24,39,.12) !important; }
+    .product-container .product-card img { transition:transform .35s; }
+    .product-container .product-card:hover img { transform:scale(1.07); }
+    .product-container .product-card h3 { font-weight:600; }
+
+    .nx-slider { border-radius:20px !important; box-shadow:0 14px 34px rgba(17,24,39,.18); }
+    .nx-slide h2 { font-size:clamp(24px, 5vw, 46px) !important; font-weight:800; }
+    .nx-cat { transition:transform .2s; }
+    .nx-cat:hover { transform:translateY(-4px); color:#f5a623 !important; }
+
+    @keyframes nx-in { from { opacity:0; translate:0 18px; } to { opacity:1; translate:0 0; } }
+    @media (prefers-reduced-motion:reduce) {
+        * { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    }
+</style>`);
+
+// ===== Premium look: step 2 (icons) =====
+document.head.insertAdjacentHTML("beforeend", `<style>
+    .lucide { width:18px; height:18px; vertical-align:-4px; margin-right:6px; }
+    .nx-cat span .lucide { width:26px; height:26px; margin:0; }
+    .nx-cat span { display:flex !important; align-items:center; justify-content:center; width:56px; height:56px;
+        margin:0 auto 6px; border-radius:50%; background:#fff6e5; color:#b45309; }
+    .nx-nav-icon .lucide, header form.nx-search .lucide { width:22px; height:22px; margin:0; }
+</style>`);
+
+const iconScript = document.createElement("script");
+iconScript.src = "https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js";
+iconScript.onload = () => {
+    const icon = name => `<i data-lucide="${name}"></i>`;
+
+    // text ke aage wala emoji hatao aur icon lagao
+    function setIcon(element, name) {
+        const text = [...element.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+        if (!text) return;
+        text.textContent = text.textContent.replace(/^[^A-Za-z]+/, "");
+        element.insertAdjacentHTML("afterbegin", icon(name));
+    }
+
+    const byLabel = { Login: "user", "My Profile": "user", Wishlist: "heart", Orders: "package",
+        Cart: "shopping-cart", "Customer Care": "headphones" };
+    for (const element of document.querySelectorAll(".nx-account-btn, .nx-links > a, .nx-account-menu > a")) {
+        const label = Object.keys(byLabel).find(key => element.textContent.includes(key));
+        if (label) setIcon(element, byLabel[label]);
+    }
+
+    const search = document.querySelector("header form.nx-search button");
+    if (search) search.innerHTML = icon("search");
+
+    const bottom = { Home: "house", Explore: "search", Wishlist: "heart", Cart: "shopping-cart", Account: "user" };
+    for (const link of document.querySelectorAll(".nx-bottom a")) {
+        const name = bottom[link.lastChild.textContent.trim()];
+        if (name) link.querySelector(".nx-nav-icon").innerHTML = icon(name);
+    }
+
+    const categories = { All: "layout-grid", "Fashion & Clothing": "shirt", Electronics: "laptop",
+        Smartphones: "smartphone", Gaming: "gamepad-2", Footwear: "footprints", Accessories: "watch",
+        "Home & Lifestyle": "lamp", Kitchen: "cooking-pot", Beauty: "sparkles", Jewellery: "gem",
+        "Sports & Fitness": "dumbbell", Books: "book-open" };
+    for (const link of document.querySelectorAll(".nx-cat")) {
+        const name = categories[link.lastChild.textContent.trim()];
+        if (name) link.querySelector("span").innerHTML = icon(name);
+    }
+
+    lucide.createIcons();
+};
+document.head.append(iconScript);
